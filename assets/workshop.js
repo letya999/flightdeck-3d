@@ -227,6 +227,76 @@ function workshop({T,scene,renderer,camera,prod,stage,metrics}){
   }
   const protectedActors=new Map();
   function protect(object,label){protectedActors.set(object,label||object.name||'subject');return object}
+  // One closed surface follows the pose through its joints. The reference axis stays on the side of the limb.
+  function flexTube(radii,side=new T.Vector3(1,0,0),sides=12){
+    if(radii.length<2||!Number.isInteger(sides)||sides<3)throw new Error('flexTube needs at least two rings and three sides');
+    const sizes=radii.map(radius=>Array.isArray(radius)?radius:[radius,radius]);
+    if(sizes.some(size=>size.length!==2||size.some(r=>!Number.isFinite(r)||r<=0)))
+      throw new Error('flexTube radii must be positive and finite');
+    const count=radii.length,end=count*sides,geometry=new T.BufferGeometry();
+    const pos=new T.BufferAttribute(new Float32Array((end+2)*3),3).setUsage(T.DynamicDrawUsage);
+    const faces=[];
+    for(let j=0;j<sides;j++){
+      const k=(j+1)%sides,last=(count-1)*sides;
+      faces.push(end,k,j,end+1,last+j,last+k);
+      for(let i=0;i<count-1;i++){
+        const a=i*sides+j,b=i*sides+k;
+        faces.push(a,b,a+sides,b,b+sides,a+sides);
+      }
+    }
+    geometry.setAttribute('position',pos);
+    geometry.setIndex(faces);
+    const axis=new T.Vector3(),u=new T.Vector3(),v=new T.Vector3(),point=new T.Vector3();
+    const angles=Array.from({length:sides},(_,i)=>[Math.cos(i*tau/sides),Math.sin(i*tau/sides)]);
+    function pose(centers){
+      if(centers.length!==count)throw new Error('flexTube pose needs one center per ring');
+      for(let i=0;i<count;i++){
+        axis.subVectors(centers[Math.min(i+1,count-1)],centers[Math.max(i-1,0)]);
+        if(axis.lengthSq()<1e-10&&i<count-1)axis.subVectors(centers[i+1],centers[i]);
+        if(axis.lengthSq()<1e-10)throw new Error('flexTube needs distinct adjacent centers');
+        axis.normalize();
+        u.copy(side).addScaledVector(axis,-side.dot(axis));
+        if(u.lengthSq()<1e-8){
+          u.set(Math.abs(axis.y)<.9?0:1,Math.abs(axis.y)<.9?1:0,0);
+          u.addScaledVector(axis,-u.dot(axis));
+        }
+        u.normalize();v.crossVectors(axis,u).normalize();
+        const [width,depth]=sizes[i];
+        for(let j=0;j<sides;j++){
+          const [x,y]=angles[j];
+          point.copy(centers[i]).addScaledVector(u,x*width).addScaledVector(v,y*depth);
+          pos.setXYZ(i*sides+j,point.x,point.y,point.z);
+        }
+      }
+      pos.setXYZ(end,...centers[0].toArray());
+      pos.setXYZ(end+1,...centers[count-1].toArray());
+      pos.needsUpdate=true;
+      geometry.computeVertexNormals();
+      geometry.computeBoundingSphere();
+      if(geometry.boundingBox)geometry.computeBoundingBox();
+    }
+    return {geometry,pose};
+  }
+  const geometryChecks=[];
+  function checkGeometry(id,object,measure,[min,max]){
+    if(!id||typeof measure!=='function'||!Number.isFinite(min)||!Number.isFinite(max)||min>max)
+      throw new Error('checkGeometry requires an ID, a measurement and a finite ordered range');
+    geometryChecks.push({id,object,measure,min,max});
+  }
+  function geometryReport(){
+    let active=0;
+    const failures=[];
+    for(const {id,object,measure,min,max} of geometryChecks){
+      let parent=object;
+      while(parent&&parent.visible&&parent!==scene)parent=parent.parent;
+      if(parent!==scene)continue;
+      const value=measure();
+      if(value===null)continue; // Moving contact can be inapplicable during a lifted pose.
+      active++;
+      if(!Number.isFinite(value)||value<min||value>max)failures.push({id,value:Number.isFinite(value)?value:null,min,max});
+    }
+    return {registered:geometryChecks.length,active,failures};
+  }
   // Declared subject of a beat. QA checks it is actually on screen and clear of the copy.
   const focused=new Map();
   function focus(object,id){focused.set(object,String(id||object.name||'focus'));return object}
@@ -338,5 +408,5 @@ function workshop({T,scene,renderer,camera,prod,stage,metrics}){
     }
     return problems;
   }
-  return {traffic:(parent,options)=>flightTraffic(T,parent,options),colors,model,crowd,solid,contact,decal,label,light,path,set,names,setups,metrics,protect,audit,focus,focusReport,labelReport};
+  return {traffic:(parent,options)=>flightTraffic(T,parent,options),colors,model,crowd,solid,contact,decal,label,light,path,set,names,setups,metrics,protect,audit,focus,focusReport,labelReport,flexTube,checkGeometry,geometryReport};
 }

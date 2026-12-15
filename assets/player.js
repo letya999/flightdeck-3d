@@ -308,6 +308,7 @@
   window.Flight={
     cameraAudit(){return Score.cameraAudit(beats)},
     audit(){return kit?.audit()||[]},
+    geometryAudit(){return kit?.geometryReport()||{registered:0,active:0,failures:[]}},
     focus(){return kit?.focusReport()||[]},
     labels(){return kit?.labelReport()||[]},
     measure(on){const rows=timing;timing=on?[]:null;return rows},

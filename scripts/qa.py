@@ -156,6 +156,7 @@ def inspect(path,out,width=960,live=False,software=False,limits=None,first_pass=
               }
               st.clashes=clashes;
               st.actors=Number.isInteger(x)?Flight.audit():[];
+              st.geometry=Flight.geometryAudit?.()??{registered:0,active:0,failures:[]};
               st.subjects=Number.isInteger(x)?(Flight.focus?Flight.focus():[]):[];
               st.texts=Flight.labels?Flight.labels().map(l=>l.text):[];
               st.ink=getComputedStyle(document.querySelector('h1')).color;
@@ -196,6 +197,8 @@ def inspect(path,out,width=960,live=False,software=False,limits=None,first_pass=
                 drawn=beats[min(len(beats)-1,int(x))].get('renderer','webgl') in ('webgl','canvas','mixed')
                 verify(not s['failed'] and (s.get('calls',0)>0 or not drawn),name+' WebGL draws')
                 verify(not s['overflow'],name+' overflow '+str(s['overflow']))
+                if s['geometry']['active']:
+                    verify(not s['geometry']['failures'],name+' geometry '+str(s['geometry']['failures']))
                 if x%1==0:
                     verify(not s['actors'],name+' focus '+str(s['actors']))
                     verify(not s['clashes'],name+' chart labels '+str(s['clashes']))
@@ -208,6 +211,22 @@ def inspect(path,out,width=960,live=False,software=False,limits=None,first_pass=
         for i in range(1,last+1):
             for t in (.25,.50,.75):capture(i-1+t)
             holds.append(capture(i))
+        if ambient and samples[0]['geometry']['registered']:
+            for i,beat in enumerate(beats):
+                result=p.evaluate('''([index,hold])=>{
+                  const errors=[];
+                  let checks=0;
+                  for(let t=.125;t<=hold+.001;t+=.125){
+                    Flight.seek(index,t);
+                    const report=Flight.geometryAudit();
+                    checks+=report.active;
+                    if(report.failures.length)errors.push({t,failures:report.failures.slice(0,8)});
+                    if(errors.length>=8)break;
+                  }
+                  return {checks,errors};
+                }''',[i,beat.get('hold',3400)/1000])
+                if result['checks']:
+                    verify(not result['errors'],beat['id']+' held geometry, '+str(result['checks'])+' measurements '+str(result['errors']))
         if ambient:
             probe=capture(0,False,1.7)
             verify(diff(first,capture(0,False))<.18,'ambient rewind pixel match')

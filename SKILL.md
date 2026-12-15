@@ -82,6 +82,8 @@ Pick the renderer per beat: `dom` for interfaces, `svg` for diagrams and mechani
 
 Register the subject of each beat with `kit.focus(object, 'id')` matching `storyboard.focus`, and baked text with `kit.label(...)`. QA then checks that the declared subject is on screen, large enough and not behind the copy block, and that the text is readable at its real angle. Text on a horizontal surface needs elevation above roughly 15 degrees whatever its size.
 
+Keep bending surfaces connected and place scenery against the surface the audience sees. Use `kit.flexTube` for an unbroken bent sleeve or hose. Register important seams and contacts with `kit.checkGeometry`. Rehearsal samples them between key poses and through active holds. Inspect the rendered samples for ground contact, shoreline edges and unexpected crops. See [the runtime contract](references/runtime.md#geometry-that-moves).
+
 `library/composition.json` holds the numbers: safe zone, whitespace share, spacing scale, type floors, contrast floors, word budgets, one accent per deck. The word budget is enforced against the brief's depth. Vary composition deliberately: four stops sharing a layout raise a warning, five fail. The copy block occupies a fixed part of the frame: plan the shot around it, or change the layout rather than pushing the subject behind a scrim.
 
 ## Build, rehearse, review

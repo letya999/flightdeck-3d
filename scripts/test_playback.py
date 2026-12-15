@@ -99,6 +99,39 @@ class Playback(unittest.TestCase):
         self.assertEqual(page.evaluate('Flight.state().ambient'), 2)
         self.assertFalse(errors)
 
+    def test_geometry_audit_finds_a_seam_that_opens_between_stills(self):
+        project=self.folder/'geometry-check'
+        shutil.copytree(A/'starter',project)
+        case=load(project/'deck.json')
+        case['production']={'ambient':True,'quality':'draft'}
+        (project/'show.js').write_text('''
+function createShow({T,scene,kit}){
+  const limb=kit.flexTube([.15,.12,.095]);
+  const mesh=new T.Mesh(limb.geometry,new T.MeshBasicMaterial());
+  const shoe=new T.Group(),end=new T.Vector3();
+  scene.add(mesh,shoe);
+  kit.checkGeometry('ankle seam',mesh,()=>{
+    const positions=limb.geometry.attributes.position;
+    end.fromBufferAttribute(positions,positions.count-1);
+    return end.distanceTo(shoe.position);
+  },[0,.015]);
+  return ({index,holdSeconds:t})=>{
+    mesh.visible=index===0;
+    limb.pose([new T.Vector3(0,1,0),new T.Vector3(0,.5,Math.sin(t)*.3),new T.Vector3()]);
+    shoe.position.y=t>.4&&t<.8?.20:0;
+  };
+}
+''',encoding='utf-8')
+        page,errors=self.open(project,'geometry-check',case)
+        early,broken,late,hidden=page.evaluate('''()=>[[0,0],[0,.625],[0,1.7],[1,.625]].map(([index,t])=>{
+          Flight.seek(index,t);return Flight.geometryAudit();
+        })''')
+        self.assertEqual(early,dict(registered=1,active=1,failures=[]))
+        self.assertEqual(broken,dict(registered=1,active=1,failures=[dict(id='ankle seam',value=.20,min=0,max=.015)]))
+        self.assertEqual(late,early)
+        self.assertEqual(hidden,dict(registered=1,active=0,failures=[]))
+        self.assertFalse(errors)
+
     def test_examples(self):
         for name in ['starter','agent','attention','incident','post','search','harbor','atlas']:
             with self.subTest(example=name):
