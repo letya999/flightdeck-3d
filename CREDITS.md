@@ -10,6 +10,8 @@
 
 The HTML builder includes the Flightdeck MIT notice, the bundled notices, and each project's declared asset rights. The demo screenshots in the README come from the included examples and frame gallery.
 
+The components above retain their own licences. For documentary photographs and map data, see the [Almaty demo credits](demo/almaty/credits.html). The lighthouse bundles include notices for their original illustrations.
+
 ## Design references
 
 The reference libraries adapt and operationalise principles from these open projects.

@@ -25,3 +25,13 @@ Use `python -m playwright install --with-deps chromium` on Linux to install brow
 - Include the source, licence, and any required notice for reusable assets or material adapted from another project. Update [Credits](CREDITS.md) when relevant.
 
 Keep the [English](README.md) and [Russian](README.ru.md) quick starts aligned when changing commands. For sensitive reports, follow [the security policy](SECURITY.md).
+
+## Package a release
+
+Keep the version in `SKILL.md` and the changelog aligned with the release tag. Create the installable archive from that tag, with the skill directory at the top of the archive.
+
+```sh
+git archive --format=zip --prefix=flightdeck-3d/ --output=flightdeck-3d.zip v1.0.0
+```
+
+Extract the archive into a clean directory and follow the quick start before uploading the ZIP and its SHA-256 checksum to the GitHub release.

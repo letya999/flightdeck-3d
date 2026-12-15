@@ -1,6 +1,6 @@
 # Flightdeck 3D
 
-[Русский](README.ru.md) · [Live demos](https://letya999.github.io/flightdeck-3d/) · [Quick start](#quick-start) · [Install the skill](#install-the-skill) · [Contributing](CONTRIBUTING.md)
+[Русский](README.ru.md) · [Live demos](https://letya999.github.io/flightdeck-3d/en/) · [Download the skill](https://github.com/letya999/flightdeck-3d/releases/latest/download/flightdeck-3d.zip) · [Quick start](#quick-start) · [Contributing](CONTRIBUTING.md)
 
 An agent skill for making illustrated, animated presentations you can open in a browser. You get an editable project and a single HTML file that plays offline. Build a guided tour through a 3D scene, explain a formula with an animated diagram, or show how a product changes as someone uses it.
 
@@ -8,7 +8,7 @@ An agent skill for making illustrated, animated presentations you can open in a 
 
 *WebGL scene from the [frame gallery](gallery/golden/layer-stack/analysis.md). The same player supports DOM, SVG, Canvas, and WebGL scenes.*
 
-The [demo gallery](https://letya999.github.io/flightdeck-3d/) hosts three complete Russian-language talks. Fly across Almaty, follow a piano note through a digital audio system, or watch an illustrated story about a lighthouse. The site files live in [demo/](demo/).
+The gallery has three interactive demos and a **RU / EN** switch. Explore [Almaty and Its Mountains](https://letya999.github.io/flightdeck-3d/almaty/) and [The Cost of a Pause](https://letya999.github.io/flightdeck-3d/sound/) in Russian, or watch *A Lighthouse for the Stars* in [English](https://letya999.github.io/flightdeck-3d/en/lighthouse/) or [Russian](https://letya999.github.io/flightdeck-3d/lighthouse/). The [published HTML bundles](demo/) and the [editable starter projects](assets/examples/) are included in the release.
 
 ## Quick start
 
@@ -30,7 +30,7 @@ The three demos above are in Russian. Run `deck.py new` without `--example` for 
 
 ## Install the skill
 
-Place this checkout in a directory named `flightdeck-3d` under one of these skill folders.
+Download and extract `flightdeck-3d.zip`, then move the inner `flightdeck-3d` folder into the skill directory. `SKILL.md` belongs directly inside that folder. A Git checkout named `flightdeck-3d` works too. [Downloads and SHA-256](https://github.com/letya999/flightdeck-3d/releases/latest)
 
 | Agent | Skill folder |
 | --- | --- |
@@ -58,7 +58,7 @@ python scripts/studio.py shot presentations/demo --cue 0 1.5 2
 python scripts/studio.py rehearse presentations/demo
 ```
 
-Installed Chrome can also be used via the `CHROME` environment variable. For headless WebGL without a GPU, add `--software`. Browser QA checks rendered focus, contrast, transitions, external requests, and which brief terms are visible. Reviewers judge the claims, the composition, and whether the visual explanation works.
+Set `CHROME` to use an installed Chrome executable. For headless WebGL without a GPU, add `--software`. Browser QA checks focus, contrast, transitions, external requests, visible terms from the brief, and registered geometry constraints such as a boot staying on the ground. Reviewers judge the claims, composition, and visual explanations.
 
 ## Explore the project
 
