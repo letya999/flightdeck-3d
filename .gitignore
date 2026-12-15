@@ -1,0 +1,22 @@
+# Local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Rehearsals and builds. assets/examples/ ships with the skill: deck.py --example needs it.
+/dist/
+/outputs/
+/presentations/
+/qa/
+/preview/
+/rehearsal/
+/assets/gallery/
+*.zip

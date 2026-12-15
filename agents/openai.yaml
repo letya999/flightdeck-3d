@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flightdeck 3D"
+  short_description: "Build and rehearse animated offline HTML talks"
+  default_prompt: "Use $flightdeck-3d to plan an illustrated talk, verify the claims, and prototype the hardest scene or transition. Build a self-contained HTML presentation and review its composition, contrast, and pacing."

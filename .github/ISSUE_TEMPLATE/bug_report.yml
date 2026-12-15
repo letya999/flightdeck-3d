@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem with the skill, builder, or player.
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include what you expected the command or player to do.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the command and a minimal synthetic example. Keep private decks and sensitive details out of the report.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Share the Flightdeck revision, operating system, Python version, and browser.
+    validations:
+      required: true

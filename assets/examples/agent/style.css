@@ -1,0 +1,4 @@
+#stage{background:#101e32}
+#copy{color:#f2f6ff}
+#tag,em{color:#ffb089}
+#copy[data-anchor=diagram],#copy[data-anchor=corner]{width:410px}

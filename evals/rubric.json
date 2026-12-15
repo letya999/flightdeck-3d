@@ -1,0 +1,27 @@
+{
+  "severity": {
+    "blocker": "The deck cannot be shown: a claim is unsupported, the subject is unreadable or absent, the explanation has a hole, a number contradicts its source.",
+    "major": "The deck works but the point lands weakly: repeated composition, empty transition, metaphor without the mechanism behind it, a chart that hides the comparison.",
+    "minor": "Polish: spacing, a tangent, a slightly tight crop. Logged, not blocking."
+  },
+  "art_dimensions": [
+    {"id": "legibility", "asks": "At thumbnail size, can the viewer tell what changed and what caused it?"},
+    {"id": "composition", "asks": "Does each frame have one clear subject, a quiet area for copy and a reason for its camera?"},
+    {"id": "variety", "asks": "Do neighbouring frames differ in layout, scale and point of view, or is this one template repeated?"},
+    {"id": "motion", "asks": "Does the movement carry meaning, and is the middle of each transition worth watching?"},
+    {"id": "continuity", "asks": "Does the subject keep its identity, scale, colour role and screen direction across joins?"},
+    {"id": "craft", "asks": "Contact, light, type, colour roles, edges — does it look authored rather than assembled?"}
+  ],
+  "subject_dimensions": [
+    {"id": "accuracy", "asks": "Is anything stated that is simply wrong?"},
+    {"id": "simplification", "asks": "Is any simplification misleading rather than merely partial?"},
+    {"id": "completeness", "asks": "Can a viewer reach the stated goals, or is a prerequisite missing?"},
+    {"id": "terms", "asks": "Does every declared term appear on screen with something that shows what it means?"},
+    {"id": "honesty", "asks": "Are examples, estimates and measurements visibly distinguished?"}
+  ],
+  "calibration": {
+    "pairs": 4,
+    "rule": "The reviewer sees four golden scenes against their deliberately weakened twins, unlabelled, and must pick the stronger one in each pair and say why. Fewer than four correct invalidates the review."
+  },
+  "scoring": "No numeric score. A stage passes when it has no open blocker or major finding. Minor findings are recorded and may ship."
+}

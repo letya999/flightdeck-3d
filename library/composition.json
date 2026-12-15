@@ -1,0 +1,83 @@
+{
+  "_source": "Thresholds adapted from ItsssssJack/power-design (MIT) and long-standing editorial practice. Numbers are defaults for a 1600x900 stage; override per project in direction.json and say why.",
+  "frame": {
+    "stage": [1600, 900],
+    "safe_zone_pct": 5,
+    "safe_zone_pct_projected": 8,
+    "whitespace_min_pct": 40,
+    "whitespace_title_pct": 60,
+    "whitespace_quote_pct": 70,
+    "focal_area_min_pct": 25,
+    "focal_vs_next_min_ratio": 1.5,
+    "note": "Squint at the frame. Whatever you see first must be the subject of the beat."
+  },
+  "grid": {
+    "columns": 12,
+    "gutter_px": [24, 32],
+    "outer_margin_px": 96,
+    "spacing_scale": [4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128, 160, 192, 256],
+    "rule": "Everything snaps. A value off the scale needs a reason written down.",
+    "thirds": [[533, 300], [1067, 300], [533, 600], [1067, 600]],
+    "golden_split": 0.382
+  },
+  "type": {
+    "scale_ratio": [1.25, 1.618],
+    "default_ratio": 1.333,
+    "sizes_per_beat_max": 4,
+    "sizes_per_deck_max": 6,
+    "families_per_deck_max": 2,
+    "min_px": {"body": 24, "title": 48, "caption": 18, "chart_label": 20},
+    "line_height": {"body": [1.4, 1.6], "display": [1.05, 1.2]},
+    "measure_chars": {"body": [45, 60], "display_max": 30},
+    "tracking_em": {"display": [-0.02, -0.01], "caps": [0.05, 0.1]},
+    "weights_allowed": [400, 500, 600, 700, 800],
+    "rule": "Primary at least twice the secondary. No ad-hoc sizes."
+  },
+  "colour": {
+    "split": {"dominant": 60, "secondary": 30, "accent": 10},
+    "accent_pixels_pct": [5, 15],
+    "accents_per_deck": 1,
+    "rule": "One accent. Several accents mean none. Never encode meaning in hue alone: pair it with position, shape or a number.",
+    "contrast": {"body": 4.5, "large_text": 3.0, "projector_target": 7.0, "ui": 3.0},
+    "text_on_image": "Scrim at 40 to 70 percent, or a solid panel with at least 24 px padding. Measure contrast at several points, not one."
+  },
+  "words": {
+    "title_max": 10,
+    "divider_max": 8,
+    "sub_max_presenter": 25,
+    "sub_max_document": 75,
+    "quote_max": 30,
+    "bullets_max": 3,
+    "bullet_words_max": 8,
+    "rule": "One mode per deck: presenter or document. Never mix."
+  },
+  "chunks": {
+    "per_frame_max": 7,
+    "per_frame_ideal": [3, 5],
+    "proximity_px": {"related_max": 16, "unrelated_min": 48},
+    "rule": "The gap between groups is at least twice the gap inside a group."
+  },
+  "charts": {
+    "series_max": 5,
+    "gridlines_max": 4,
+    "gridline_opacity": 0.5,
+    "rule": "Direct labels beat a legend. The title states the takeaway, not the measure. Data ink at least 80 percent: no 3D, no gradients, no chartjunk."
+  },
+  "motion": {
+    "transition_ms_max": 300,
+    "beat_transition_ms": [700, 2800],
+    "flash_per_second_max": 3,
+    "rule": "Movement that does not change what the viewer knows is decoration. Honour reduced motion."
+  },
+  "anti_patterns": [
+    "A gradient hero with centred type and no subject",
+    "Six bullets on a slide",
+    "Drop shadows deeper than 4 px, decorative borders, patterns behind text",
+    "Everything centred, or asymmetry under 15 percent that reads as a mistake",
+    "More than one accent colour",
+    "Spacing off the scale",
+    "Paragraphs on a slide",
+    "Mixing presenter and document mode in one deck",
+    "A logo on every interior frame"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_test": "Remove every word from the frame. If the viewer can still follow what changed and why, the motion is carrying meaning. If the motion only draws the eye, it is decoration and it costs attention.",
+  "explanatory": {
+    "grow": {"means": "A quantity accumulating", "ms": [400, 900], "ease": "out"},
+    "travel": {"means": "A thing moving between owners or stages", "ms": [600, 1600], "ease": "smooth"},
+    "split": {"means": "One thing becoming several", "ms": [500, 1100], "ease": "quint"},
+    "merge": {"means": "Several becoming one", "ms": [500, 1100], "ease": "in"},
+    "fill": {"means": "A proportion of a stated whole", "ms": [600, 1200], "ease": "out"},
+    "settle": {"means": "A value arriving at rest after overshoot", "ms": [300, 700], "ease": "sine"},
+    "sort": {"means": "Disorder becoming order by a named rule", "ms": [700, 1500], "ease": "smooth"},
+    "cut-away": {"means": "A condition removed, to show it was necessary", "ms": [300, 700], "ease": "out"},
+    "trace": {"means": "A path being followed, in its real direction", "ms": [700, 1800], "ease": "linear"},
+    "reveal-row": {"means": "Evidence arriving one observation at a time", "ms": [200, 500], "ease": "out"},
+    "pulse-once": {"means": "This is the thing to look at, now", "ms": [250, 450], "ease": "sine"},
+    "mask": {"means": "What the system cannot see", "ms": [300, 700], "ease": "out"}
+  },
+  "decorative_unless_justified": [
+    "Typewriter text: reads as machine output, not as explanation",
+    "Floating particles and drifting gradients behind content",
+    "Parallax on elements that carry no spatial meaning",
+    "Looping idle motion during narration: the speaker cannot rely on it and the viewer stops seeing it",
+    "A fade-in per line as the main animation of a beat",
+    "3D tilt on a card",
+    "Easing so elastic it reads as a bounce toy"
+  ],
+  "budget": {
+    "simultaneous_moving_elements_max": 3,
+    "idle_motion": "Only with production.ambient, and it must never advance the story or the camera",
+    "reduced_motion": "Honour the system setting: jump instead of moving, and never lose a fact that only the motion carried"
+  },
+  "sound": {
+    "rule": "If the effect only works with sound on, the speaker cannot rely on it. Sound is punctuation, never the carrier."
+  }
+}

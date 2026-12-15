@@ -1,0 +1,28 @@
+{
+  "title": "review/*.json — independent review, art or subject",
+  "type": "object",
+  "required": ["kind", "reviewer", "independent", "sha256", "calibrated", "findings"],
+  "properties": {
+    "kind": {"type": "string", "enum": ["art", "subject", "technical"]},
+    "reviewer": {"type": "string", "minLength": 4, "doc": "Real source. Say plainly when it is a self-review."},
+    "independent": {"type": "boolean", "doc": "False for a self-review. Recorded in the handoff."},
+    "sha256": {"type": "string", "doc": "Hash of the build that was reviewed."},
+    "calibrated": {"type": "object", "doc": "Result of the gallery calibration: {passed, pairs, missed}."},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frame", "severity", "category", "observation", "repair"],
+        "properties": {
+          "frame": {"type": "string"},
+          "severity": {"type": "string", "enum": ["blocker", "major", "minor"]},
+          "category": {"type": "string"},
+          "observation": {"type": "string", "minLength": 10},
+          "repair": {"type": "string", "minLength": 6},
+          "stage": {"type": "string", "doc": "Stage the defect originates in. The gate sends work back there."},
+          "resolved": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

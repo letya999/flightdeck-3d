@@ -1,0 +1,71 @@
+{
+  "narrative": {
+    "title": "Story or fairy tale",
+    "ending": "change",
+    "ending_test": "The viewer can say who changed and what it cost.",
+    "story_fields": ["protagonist", "want", "obstacle", "turn", "change"],
+    "patterns": ["character-arc", "handoff", "world-shift", "causal-chain"],
+    "default_depth": "child"
+  },
+  "lecture": {
+    "title": "Explanation of a mechanism",
+    "ending": "prediction",
+    "ending_test": "The viewer can predict the output of the mechanism on a new input.",
+    "story_fields": ["question", "prediction", "misconception"],
+    "patterns": ["transformation", "matrix", "space", "distribution", "algorithm", "part-whole", "state-machine"],
+    "default_depth": "practitioner",
+    "requires_knowledge_graph": true
+  },
+  "pitch": {
+    "title": "Product or capability pitch",
+    "ending": "change",
+    "ending_test": "The viewer can say what becomes possible and where the capability stops.",
+    "story_fields": ["user", "problem", "capability", "boundary"],
+    "patterns": ["ui-walkthrough", "before-after", "feedback-loop", "state-machine"],
+    "default_depth": "general",
+    "requires_boundary": true
+  },
+  "postmortem": {
+    "title": "Incident postmortem",
+    "ending": "remediation",
+    "ending_test": "The viewer can name the causal chain and what prevents a repeat.",
+    "story_fields": ["impact", "detection", "causes", "remediation"],
+    "patterns": ["timeline", "fault-tree", "causal-chain", "state-machine", "replay"],
+    "default_depth": "practitioner",
+    "requires_sources": true,
+    "tone": "blameless"
+  },
+  "report": {
+    "title": "Performance or management report",
+    "ending": "proposal",
+    "ending_test": "The viewer can say which observation would change the recommendation.",
+    "story_fields": ["observation", "explanation", "proposal", "countermetric"],
+    "patterns": ["distribution", "before-after", "part-whole", "scale", "timeline"],
+    "default_depth": "general",
+    "requires_sources": true
+  },
+  "roadmap": {
+    "title": "Plan or strategy",
+    "ending": "priorities",
+    "ending_test": "The viewer can say what comes first, what it depends on and how success is measured.",
+    "story_fields": ["now", "initiatives", "dependencies", "success"],
+    "patterns": ["timeline", "ui-walkthrough", "before-after", "pipeline", "part-whole"],
+    "default_depth": "general"
+  },
+  "tutorial": {
+    "title": "How to do it",
+    "ending": "reproduce",
+    "ending_test": "The viewer can repeat the procedure unaided.",
+    "story_fields": ["goal", "prerequisites", "steps", "verification"],
+    "patterns": ["algorithm", "ui-walkthrough", "state-machine", "pipeline"],
+    "default_depth": "general"
+  },
+  "comparison": {
+    "title": "Comparison and decision",
+    "ending": "decision",
+    "ending_test": "The viewer can name the decision and the condition that would reverse it.",
+    "story_fields": ["options", "criteria", "decision", "switch_condition"],
+    "patterns": ["before-after", "matrix", "distribution", "part-whole"],
+    "default_depth": "practitioner"
+  }
+}

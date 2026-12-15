@@ -1,0 +1,170 @@
+{
+  "transformation": {
+    "title": "One thing becomes another",
+    "when": "An artifact changes form while keeping identity: idea to spec, text to tokens, draft to release.",
+    "proof": "The same identifier or mark survives the change and is findable on both sides.",
+    "renderers": ["svg", "webgl"],
+    "kit": ["model", "decal", "morph"],
+    "anti": "A dissolve between two unrelated pictures. Nothing proves they are the same thing."
+  },
+  "pipeline": {
+    "title": "Ordered stages with throughput",
+    "when": "Work moves through fixed stages and each stage takes time.",
+    "proof": "One unit is followable end to end while others are in flight behind it.",
+    "renderers": ["svg", "webgl"],
+    "kit": ["set:row", "path", "crowd"],
+    "anti": "A row of icons with arrows. No unit moves, so no stage has a cost."
+  },
+  "feedback-loop": {
+    "title": "Output returns to an earlier stage",
+    "when": "Rework, retry, learning, control loops, agent observe-act cycles.",
+    "proof": "The returning item is the same marked item, and the second pass differs from the first.",
+    "renderers": ["svg", "dom"],
+    "kit": ["set:loop", "path"],
+    "anti": "A circular arrow diagram where nothing travels along the circle."
+  },
+  "queue-bottleneck": {
+    "title": "Arrivals exceed capacity",
+    "when": "Waiting, backlog, overload, rate limits, understaffing.",
+    "proof": "The queue grows at the constrained stage while a parallel route stays clear.",
+    "renderers": ["svg", "webgl"],
+    "kit": ["crowd", "set:fork", "gate"],
+    "anti": "A number labelled 'backlog'. The cause of the backlog is invisible."
+  },
+  "part-whole": {
+    "title": "Composition of a whole",
+    "when": "Budget split, architecture layers, traffic mix, team composition.",
+    "proof": "The parts visibly sum to the whole and the whole stays on screen.",
+    "renderers": ["svg"],
+    "kit": ["chart:split", "chart:waterfall"],
+    "anti": "A pie chart with eight slices and no baseline for comparison."
+  },
+  "hierarchy": {
+    "title": "Containment or ownership",
+    "when": "Org charts, module trees, permission scopes, ownership boundaries.",
+    "proof": "A change at one level has a visible consequence at the level below.",
+    "renderers": ["svg", "dom"],
+    "kit": ["nodes", "swimlane"],
+    "anti": "A static tree. Containment is asserted, never exercised."
+  },
+  "before-after": {
+    "title": "One variable changed",
+    "when": "Product change, migration, optimisation, old versus new process.",
+    "proof": "Same task, same input, same viewport, same scale. Only the one variable differs.",
+    "renderers": ["dom", "svg"],
+    "kit": ["ui-frame", "magic-move"],
+    "anti": "Two screenshots at different crops and zoom levels placed side by side."
+  },
+  "scale": {
+    "title": "From one to many",
+    "when": "Corpus size, user base, parameter count, request volume.",
+    "proof": "The original unit stays findable while the camera pulls through the population.",
+    "renderers": ["webgl", "canvas"],
+    "kit": ["crowd", "cloud"],
+    "anti": "A big number in large type. The viewer has no referent for the size."
+  },
+  "distribution": {
+    "title": "Spread of values",
+    "when": "Probabilities, latency, scores, response times, next-token odds.",
+    "proof": "The shape is visible, not just the mean, and the axis has units.",
+    "renderers": ["svg"],
+    "kit": ["chart:histogram", "chart:bars", "chart:dot", "curve"],
+    "anti": "An average presented alone. The tail that matters is hidden."
+  },
+  "matrix": {
+    "title": "Relation between two sets",
+    "when": "Attention weights, confusion, dependency, responsibility, pairwise comparison.",
+    "proof": "A single cell is traceable to the row and column that produce it.",
+    "renderers": ["svg"],
+    "kit": ["matrix", "heatmap"],
+    "anti": "Arrows between items that imply a relation whose strength is never shown."
+  },
+  "space": {
+    "title": "Position means meaning",
+    "when": "Embeddings, clustering, market maps, similarity, trade-off planes.",
+    "proof": "Two near points are shown to be similar by an independent check.",
+    "renderers": ["webgl", "svg"],
+    "kit": ["cloud", "axis", "vector"],
+    "anti": "A scatter of unlabelled dots with no axis meaning and no distance measure."
+  },
+  "state-machine": {
+    "title": "A thing in one state at a time",
+    "when": "Ticket lifecycle, order status, session, incident severity, agent mode.",
+    "proof": "An invalid transition is attempted and visibly refused.",
+    "renderers": ["svg", "dom"],
+    "kit": ["nodes", "ui-frame"],
+    "anti": "A list of statuses. Nothing shows what triggers a move or what blocks it."
+  },
+  "causal-chain": {
+    "title": "A leads to B leads to C",
+    "when": "Explaining why something happened, risk propagation, side effects.",
+    "proof": "Removing one link visibly breaks the outcome.",
+    "renderers": ["svg"],
+    "kit": ["nodes", "path"],
+    "anti": "A sequence of events in time presented as if it were causation."
+  },
+  "fault-tree": {
+    "title": "Several conditions had to coincide",
+    "when": "Postmortems, risk analysis, defence in depth.",
+    "proof": "Each branch is shown to be individually survivable; the conjunction is not.",
+    "renderers": ["svg"],
+    "kit": ["nodes"],
+    "anti": "A single root cause named, with contributing conditions dropped."
+  },
+  "timeline": {
+    "title": "Ordered events in real time",
+    "when": "Incident narrative, roadmap, release history, user session.",
+    "proof": "Spacing is proportional to real elapsed time, and the clock is on screen.",
+    "renderers": ["svg", "dom"],
+    "kit": ["axis", "nodes"],
+    "anti": "Evenly spaced milestones that hide a six-month gap next to a one-day gap."
+  },
+  "algorithm": {
+    "title": "A procedure executed step by step",
+    "when": "Sorting, routing, training loop, decision rule, generation loop.",
+    "proof": "The same step runs twice on different data and the outcome differs accordingly.",
+    "renderers": ["svg", "dom"],
+    "kit": ["nodes", "matrix", "code"],
+    "anti": "Pseudocode with a fade-in per line. Nothing is executed."
+  },
+  "ui-walkthrough": {
+    "title": "A person using an interface",
+    "when": "Product demo, new feature, operator workflow, agent acting in an app.",
+    "proof": "The control is pressed, the system reacts, and the new state persists.",
+    "renderers": ["dom"],
+    "kit": ["ui-frame", "cursor", "toast", "magic-move"],
+    "anti": "A static screenshot with callout boxes. No state ever changes."
+  },
+  "character-arc": {
+    "title": "Someone wants something and is changed by trying",
+    "when": "Fairy tale, user story, team story, adoption narrative.",
+    "proof": "The same character faces a comparable test twice and behaves differently.",
+    "renderers": ["svg", "canvas"],
+    "kit": ["rig", "set"],
+    "anti": "A mascot that appears in every frame without ever wanting anything."
+  },
+  "handoff": {
+    "title": "A thing passes between actors",
+    "when": "SDLC, approvals, escalation, service hops, API calls.",
+    "proof": "One world-space object is sampled through both grips; the hand-off has contact.",
+    "renderers": ["svg", "webgl"],
+    "kit": ["rig", "path", "set:arc"],
+    "anti": "Two separate copies of the object cross-fading. Nothing was actually passed."
+  },
+  "replay": {
+    "title": "The same sequence run again with one change",
+    "when": "Fix verification, counterfactual, what the guardrail would have done.",
+    "proof": "The replay is visibly labelled as a rewind and diverges at a marked point.",
+    "renderers": ["svg", "dom"],
+    "kit": ["timeline", "ui-frame"],
+    "anti": "Replaying earlier data without a rewind label, read as new events."
+  },
+  "world-shift": {
+    "title": "The setting itself changes",
+    "when": "Time passing, seasons, regime change, before and after a migration.",
+    "proof": "One element persists across the shift and proves it is the same place.",
+    "renderers": ["webgl", "canvas", "svg"],
+    "kit": ["set", "light"],
+    "anti": "A new background with no retained element. The viewer reads a new topic."
+  }
+}

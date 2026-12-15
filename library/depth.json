@@ -1,0 +1,38 @@
+{
+  "child": {
+    "title": "Child or complete newcomer",
+    "max_words_per_beat": 18,
+    "terms_on_screen": "named-objects-only",
+    "formulas": false,
+    "max_elements_per_frame": 5,
+    "prerequisites_required": false,
+    "note": "Every abstraction needs a concrete actor the viewer can point at."
+  },
+  "general": {
+    "title": "Non-specialist adult, decision maker",
+    "max_words_per_beat": 32,
+    "terms_on_screen": "declared-terms",
+    "formulas": false,
+    "max_elements_per_frame": 9,
+    "prerequisites_required": false,
+    "note": "Terms from brief.terms must appear on screen, not only in speaker notes."
+  },
+  "practitioner": {
+    "title": "Works in the field, not in this subfield",
+    "max_words_per_beat": 42,
+    "terms_on_screen": "declared-terms",
+    "formulas": true,
+    "max_elements_per_frame": 14,
+    "prerequisites_required": true,
+    "note": "Name the real operation. A metaphor must be followed by the thing it stands for."
+  },
+  "expert": {
+    "title": "Specialist in the subject",
+    "max_words_per_beat": 55,
+    "terms_on_screen": "declared-terms",
+    "formulas": true,
+    "max_elements_per_frame": 22,
+    "prerequisites_required": true,
+    "note": "Assumptions, edge cases and the limits of the model belong on screen."
+  }
+}

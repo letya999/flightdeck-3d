@@ -1,0 +1,54 @@
+{
+  "_rule": "Compare the last still, the quarter points and the next still. Watch it backwards. If the middle of a move carries nothing, the move had no job and a cut is more honest.",
+  "edits": {
+    "fly": {
+      "use": "Continuous space with a subject that stays identifiable throughout",
+      "avoid": "Two unrelated places. The flight becomes a corridor of nothing",
+      "fails_as": "An empty middle at the 50 percent frame",
+      "carry": "Keep the subject in frame, or put the arriving subject on screen before the camera gets there"
+    },
+    "cut": {
+      "use": "Deliberate discontinuity: a new place, a new scale, a new argument",
+      "avoid": "Hiding a link you never built",
+      "fails_as": "The viewer reads a new topic and loses the thread",
+      "carry": "Link the two sides with the same number, object, contour or screen direction"
+    },
+    "dip": {
+      "use": "A scene change behind the ground colour, short",
+      "avoid": "Anything longer than about 400 ms at full cover, or several dips close together",
+      "fails_as": "A dead screen; the audience checks their phone",
+      "carry": "Nothing survives a dip. That is the point, and the cost"
+    },
+    "iris": {"use": "Narrowing attention onto one thing", "avoid": "Wide establishing moves", "fails_as": "A gimmick that delays the frame", "carry": "The thing at the centre of the iris"},
+    "wipe": {"use": "A side-by-side change, before to after, along one axis", "avoid": "Rotational or depth changes", "fails_as": "Reads as a slide transition from a template", "carry": "The axis of the wipe should match the axis of the change"},
+    "shutter": {"use": "A hard mechanical beat, a state flipping", "avoid": "Quiet narration", "fails_as": "Noise with no meaning", "carry": "Nothing; use it as punctuation"},
+    "flare": {"use": "A bright accent at a turn in the story", "avoid": "More than once in a deck", "fails_as": "Decoration", "carry": "Nothing"},
+    "dissolve": {
+      "use": "Aligned shapes, quiet departures, a change of medium over the same measured signal",
+      "avoid": "Obvious movement in the outgoing scene, which freezes",
+      "fails_as": "Two diagrams blend into a third, false diagram",
+      "carry": "Remove outgoing labels early; keep the shared shape aligned"
+    },
+    "sweep": {
+      "use": "A change of scale with competing labels",
+      "avoid": "Where both sides have dense text",
+      "fails_as": "A moving boundary that reads as a glitch",
+      "carry": "The element that keeps its position across the boundary"
+    }
+  },
+  "shared_element": {
+    "what": "The same object persists across a beat boundary and moves to its new place: the keynote magic move.",
+    "how": "In the flat kit the SVG root lives for the whole deck, so an element simply is not rebuilt. Animate its position from the frame function across the boundary. In 3D keep the object in world space outside the sets being switched.",
+    "use": "Before and after of one interface, one record travelling between owners, one number changing its role",
+    "fails_as": "Two copies cross-fading, which proves nothing was passed"
+  },
+  "timing": {
+    "arrival_ms": [700, 2800],
+    "hold_ms": [3000, 6000],
+    "anticipation_share": 0.15,
+    "travel_share": 0.5,
+    "contact_share": 0.2,
+    "settle_share": 0.15,
+    "rule": "A 2.4 second pass spends roughly 0.35 s on anticipation, 1.25 s crossing, 0.45 s on contact, 0.35 s settling. If the speaker needs the moment before contact, split it into two beats."
+  }
+}

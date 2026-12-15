@@ -1,0 +1,26 @@
+{
+  "title": "brief.json — what the deck must achieve",
+  "type": "object",
+  "required": ["title", "genre", "depth", "audience", "lang", "goals", "terms", "materials", "references"],
+  "properties": {
+    "title": {"type": "string", "minLength": 2},
+    "genre": {"type": "string", "registry": "genres"},
+    "depth": {"type": "string", "registry": "depth"},
+    "audience": {"type": "string", "minLength": 12, "doc": "Who they are and what they already believe on entry."},
+    "lang": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z]{2,4})?$"},
+    "duration_min": {"type": "number", "minimum": 1, "maximum": 180},
+    "goals": {
+      "type": "array", "minItems": 1, "items": {"type": "string", "minLength": 8},
+      "doc": "What the viewer can DO afterwards. Each goal must be provable by a beat."
+    },
+    "terms": {
+      "type": "array", "items": {"type": "string", "minLength": 2},
+      "doc": "Concepts that must appear ON SCREEN, not only in speaker notes. Empty list is allowed only for depth child."
+    },
+    "materials": {"type": "array", "items": {"type": "string"}, "doc": "Files the user supplied. Empty array means none were given."},
+    "references": {"type": "array", "items": {"type": "string"}, "doc": "Visual references to study. Empty array means none were given."},
+    "constraints": {"type": "object", "doc": "Free-form: brand, forbidden content, venue, device."},
+    "renderers": {"type": "array", "items": {"type": "string", "enum": ["dom", "svg", "canvas", "webgl"]}},
+    "skips": {"type": "object", "doc": "stage id -> honest reason. Recorded in the final report."}
+  }
+}

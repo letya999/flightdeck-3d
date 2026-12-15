@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="@LANG@"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>@TITLE@</title>
+<style>
+@FONTS@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#faf9f4;--key:#ffcd86;--ground:#070a10}
+body{background:#050608;color:var(--ink);margin:0;font:600 16px Flight,Arial,sans-serif;overflow:hidden}
+#stage{isolation:isolate;width:1600px;height:900px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1));background:var(--ground);overflow:hidden;touch-action:pinch-zoom}
+#view,#mix,#art,#dim,#veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#veil{background:var(--ground);opacity:0}
+#stage[data-renderer=svg] #view,#stage[data-renderer=dom] #view{display:none}
+#copy{position:absolute;width:650px;left:6%;top:50%;transform:translateY(-50%);pointer-events:none}
+#copy[data-anchor=right]{left:auto;right:6%;text-align:right}
+#copy[data-anchor=center]{width:84%;text-align:center;left:8%}
+#copy[data-anchor=bottom]{width:85%;top:auto;bottom:10%;transform:none}
+#copy[data-anchor=top]{width:85%;top:9%;transform:none}
+#copy[data-anchor=diagram]{width:430px;top:8%;left:5%;transform:none}
+#copy[data-anchor=diagram] h1{font-size:44px;letter-spacing:-.03em}
+#copy[data-anchor=diagram] #sub{font-size:21px;margin-top:16px;max-width:410px}
+#copy[data-anchor=diagram] #tag{margin-bottom:14px}
+#copy[data-anchor=corner]{width:390px;top:auto;bottom:9%;left:5%;transform:none}
+#copy[data-anchor=corner] h1{font-size:38px;letter-spacing:-.03em}
+#copy[data-anchor=corner] #sub{font-size:19px;margin-top:12px;max-width:370px}
+#copy[data-anchor=callouts],#copy[data-anchor=none]{display:none}
+[data-read]{font:800 28px Flight,Arial,sans-serif;letter-spacing:-.02em}
+#tag{font-size:18px;letter-spacing:.19em;text-transform:uppercase;color:var(--key);margin-bottom:28px}
+h1{font-weight:800;font-size:94px;line-height:1.03;letter-spacing:-.055em;margin:0;white-space:pre-line;text-wrap:balance}
+em{font:italic 600 .94em Fillet,Georgia,serif;color:var(--key);letter-spacing:-.05em}
+#sub{font-size:30px;line-height:1.35;letter-spacing:-.015em;margin:30px 0 0;max-width:660px;text-wrap:balance}
+#sub:empty,#tag:empty{display:none}
+#copy[data-anchor=center] #sub{margin-inline:auto}
+#copy[data-anchor=right] #sub{margin-left:auto}
+#status{position:absolute;bottom:38px;right:58px;font-size:17px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);opacity:0;display:flex;max-width:100vw;gap:3px;padding:6px;background:#0c1018f5;border-radius:12px 12px 0 0;transition:opacity .18s}
+#dock:hover,#dock:focus-within,#dock[data-up=yes]{opacity:1}
+button{border:0;cursor:pointer;background:#202531;color:white;font:inherit;min-width:35px;min-height:40px;border-radius:7px;padding:6px 12px}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#fff;color:#111}
+dialog{width:min(580px,94vw);max-height:84dvh;background:#12161f;color:white;border:1px solid #ffffff38;border-radius:14px;padding:26px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.56}
+dialog::backdrop{background:#0009}dialog button{margin:4px}#close{float:right}
+#fallback{position:absolute;inset:8%;padding:4%;font-size:32px;line-height:1.4;white-space:pre-line;overflow:auto}
+#fallback strong{font-size:65px;line-height:1.1}#fallback small{color:#ffc581}
+#fallback:not([hidden])~#copy,#fallback:not([hidden])~#art{display:none}
+@media(max-width:540px){button{padding:5px 6px;min-width:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#data{position:absolute;inset:0;pointer-events:none}
+#data svg{position:absolute;overflow:visible}
+#fallback:not([hidden])~#data{display:none}
+#prep:not([hidden]){position:fixed;inset:0;z-index:3;display:grid;align-content:center;justify-items:center;gap:22px;background:radial-gradient(ellipse at 58% 0%,#241a17,var(--ground) 75%);text-align:center;padding:7vw}
+#prep strong{font:italic 600 clamp(36px,5.1vw,90px)/1.1 Fillet,Georgia,serif;letter-spacing:-.05em;color:var(--key);text-wrap:balance}
+#prep span{font-size:clamp(14px,1.3vw,22px);font-variant-numeric:tabular-nums}
+#prep progress{appearance:none;width:min(60vw,320px);height:3px;background:#ffffff24;border:0}
+#prep progress::-webkit-progress-bar{background:#ffffff24}
+#prep progress::-webkit-progress-value{background:var(--key)}
+@STYLE@
+</style></head>
+<body>
+<div id="prep" role="status" hidden><strong></strong><span></span><progress value="0" max="1" aria-hidden="true"></progress></div>
+<main id="stage">
+<canvas id="view" aria-hidden="true"></canvas><canvas id="mix" hidden aria-hidden="true"></canvas><div id="dim"></div>
+<section id="fallback" hidden></section><div id="art" aria-hidden="true"></div>
+<div id="data" aria-live="polite"></div>
+<section id="copy" aria-live="polite" aria-atomic="true"><div id="tag"></div><h1></h1><p id="sub"></p></section>
+<div id="status"></div><div id="veil"></div>
+</main>
+<nav id="dock" aria-label="Controls"></nav>
+<dialog id="panel"><button id="close" aria-label="Close">×</button><h2></h2><div id="body"></div></dialog>
+<script type="application/json" id="score">@JSON@</script>
+<script type="text/plain" id="licenses">@LICENSES@</script>
+<script>@THREE@</script>
+<script>@CLOCK@</script>
+<script>
+@KIT@
+@SHOW@
+</script>
+<script>
+@PLAYER@
+</script>
+</body></html>

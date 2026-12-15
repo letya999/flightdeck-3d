@@ -1,0 +1,110 @@
+{
+  "_source": "Taxonomy adapted from edu-ai-builders/visual-cognition-slides (MIT). Each type names what the viewer must be able to do, the treatments that work, and the treatment that looks like teaching and is not.",
+  "conceptual": {
+    "question": "What is X?",
+    "understood_when": "The viewer can sort a new case as X or not X and say why.",
+    "treatments": [
+      "analogy built side by side",
+      "the term taken apart into its parts",
+      "a positive and a negative example",
+      "a boundary case at the edge"
+    ],
+    "forbidden": "A dictionary definition with no example. The viewer can repeat it and cannot use it.",
+    "patterns": [
+      "transformation",
+      "part-whole",
+      "before-after"
+    ]
+  },
+  "procedural": {
+    "question": "How do I do X?",
+    "understood_when": "The viewer can carry out the procedure unaided.",
+    "treatments": [
+      "steps with a visible position in the sequence",
+      "a branch where the condition is shown",
+      "the wrong way followed by the right way",
+      "a memorable order"
+    ],
+    "forbidden": "Five steps on one frame with nothing showing their order.",
+    "patterns": [
+      "algorithm",
+      "pipeline",
+      "state-machine",
+      "ui-walkthrough"
+    ]
+  },
+  "narrative": {
+    "question": "What happened?",
+    "understood_when": "The viewer can say who changed and what it cost.",
+    "treatments": [
+      "the place built before the action",
+      "real elapsed time",
+      "a held frame at the turn",
+      "the same test faced twice"
+    ],
+    "forbidden": "A story compressed into three bullets.",
+    "patterns": [
+      "character-arc",
+      "timeline",
+      "causal-chain",
+      "world-shift"
+    ]
+  },
+  "relational": {
+    "question": "How do X and Y relate?",
+    "understood_when": "The viewer can predict what happens to Y when X moves.",
+    "treatments": [
+      "a matrix where a cell is traceable",
+      "an overlap with the parts named",
+      "a causal chain where removing a link breaks the outcome",
+      "two axes with units"
+    ],
+    "forbidden": "A static arrow between two boxes. It asserts a relation and never shows its strength or direction.",
+    "patterns": [
+      "matrix",
+      "causal-chain",
+      "part-whole",
+      "space",
+      "fault-tree"
+    ]
+  },
+  "metacognitive": {
+    "question": "Why should you think about it this way?",
+    "understood_when": "The viewer catches themselves about to make the old mistake.",
+    "treatments": [
+      "two ways of thinking side by side",
+      "predict first, then reveal",
+      "the misconception stated in the viewer's own words before it is corrected"
+    ],
+    "forbidden": "Telling the viewer how to think, with no moment where they judge for themselves.",
+    "patterns": [
+      "before-after",
+      "replay",
+      "causal-chain"
+    ]
+  },
+  "quantitative": {
+    "question": "How much, how many, how fast?",
+    "understood_when": "The viewer can tell whether a new number is large or small.",
+    "treatments": [
+      "a count against a referent the viewer already owns",
+      "a proportion filled against the whole",
+      "a distribution with its tail",
+      "a trend with real spacing"
+    ],
+    "forbidden": "A table of raw numbers, or a single average with the spread hidden.",
+    "patterns": [
+      "distribution",
+      "scale",
+      "part-whole",
+      "timeline"
+    ]
+  },
+  "_rules": [
+    "One cognitive unit per beat. If a beat teaches two things, it is two beats.",
+    "Remove every word from the frame. If the viewer can still follow the mechanism, the picture is carrying its weight. If not, the picture is decoration beside the text.",
+    "Text is a label, not the explanation.",
+    "Activate what the viewer already knows before introducing what they do not.",
+    "A background never competes with the content."
+  ]
+}

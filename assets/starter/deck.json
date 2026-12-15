@@ -1,0 +1,47 @@
+{
+  "lang": "en",
+  "title": "Assembly study",
+  "assets": {},
+  "beats": [
+    {
+      "id": "closed",
+      "scene": "puzzle",
+      "title": "What holds\nit *together?*",
+      "cam": [4,2,8,-1.8,0,1,39,-9],
+      "action": "The assembled puzzle rests in frame.",
+      "focus": "Coral center layer",
+      "notes": "The assembled puzzle rests in frame.",
+      "source": "Constructed geometry, 2 × 4 × 3",
+      "ms": 1700,
+      "hz": 196
+    },
+    {
+      "id": "open",
+      "scene": "puzzle",
+      "title": "Three layers.",
+      "cam": [4,5,7,-1.6,0,1,42,0],
+      "action": "Open the joints vertically. Keep the center layer fixed.",
+      "focus": "Coral center layer",
+      "notes": "Open the joints vertically. Keep the center layer fixed.",
+      "source": "Constructed geometry, 2 × 4 × 3",
+      "ms": 1700,
+      "hz": 246
+    },
+    {
+      "id": "turn",
+      "scene": "count",
+      "title": "Eight pieces\n*per layer.*",
+      "cam": [-3,9,4,0,0,0,49,0],
+      "action": "Turn above the assembly and fan the layers apart.",
+      "focus": "Coral center layer",
+      "notes": "Turn above the assembly and fan the layers apart.",
+      "source": "Constructed geometry, 2 × 4 × 3",
+      "ms": 1700,
+      "hz": 294,
+      "via": [
+        [0,7,8,-1,0,0,46,3]
+      ],
+      "anchor": "bottom"
+    }
+  ]
+}

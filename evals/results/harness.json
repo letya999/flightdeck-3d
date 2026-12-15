@@ -1,0 +1,662 @@
+{
+  "cases": [
+    {
+      "case": "admin-postmortem",
+      "genre": "postmortem",
+      "depth": "practitioner",
+      "terms": 6,
+      "blocked": [
+        "research",
+        "references",
+        "knowledge",
+        "story",
+        "art",
+        "assets",
+        "storyboard",
+        "slice",
+        "slice-review",
+        "production",
+        "qa",
+        "final-review",
+        "delivery"
+      ],
+      "first": "research"
+    },
+    {
+      "case": "con-roadmap",
+      "genre": "roadmap",
+      "depth": "general",
+      "terms": 5,
+      "blocked": [
+        "research",
+        "references",
+        "knowledge",
+        "story",
+        "art",
+        "assets",
+        "storyboard",
+        "slice",
+        "slice-review",
+        "production",
+        "qa",
+        "final-review",
+        "delivery"
+      ],
+      "first": "research"
+    },
+    {
+      "case": "fairy-tale",
+      "genre": "narrative",
+      "depth": "child",
+      "terms": 0,
+      "blocked": [
+        "research",
+        "references",
+        "knowledge",
+        "story",
+        "art",
+        "assets",
+        "storyboard",
+        "slice",
+        "slice-review",
+        "production",
+        "qa",
+        "final-review",
+        "delivery"
+      ],
+      "first": "research"
+    },
+    {
+      "case": "kpi-report",
+      "genre": "report",
+      "depth": "general",
+      "terms": 4,
+      "blocked": [
+        "research",
+        "references",
+        "knowledge",
+        "story",
+        "art",
+        "assets",
+        "storyboard",
+        "slice",
+        "slice-review",
+        "production",
+        "qa",
+        "final-review",
+        "delivery"
+      ],
+      "first": "research"
+    },
+    {
+      "case": "llm-attention",
+      "genre": "lecture",
+      "depth": "practitioner",
+      "terms": 13,
+      "blocked": [
+        "research",
+        "references",
+        "knowledge",
+        "story",
+        "art",
+        "assets",
+        "storyboard",
+        "slice",
+        "slice-review",
+        "production",
+        "qa",
+        "final-review",
+        "delivery"
+      ],
+      "first": "research"
+    },
+    {
+      "case": "openclaw-agent",
+      "genre": "pitch",
+      "depth": "general",
+      "terms": 6,
+      "blocked": [
+        "research",
+        "references",
+        "knowledge",
+        "story",
+        "art",
+        "assets",
+        "storyboard",
+        "slice",
+        "slice-review",
+        "production",
+        "qa",
+        "final-review",
+        "delivery"
+      ],
+      "first": "research"
+    }
+  ],
+  "checks": [
+    {
+      "ok": true,
+      "text": "admin-postmortem.json: brief is valid"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem: a complete brief passes its own gate"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem: an empty project owes a concept model"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem: an empty project owes a storyboard"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/brief: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/research: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/references: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/knowledge: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/story: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/art: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/assets: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/storyboard: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/slice: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/slice-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/production: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/qa: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/final-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "admin-postmortem/delivery: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap.json: brief is valid"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap: a complete brief passes its own gate"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap: an empty project owes a concept model"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap: an empty project owes a storyboard"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/brief: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/research: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/references: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/knowledge: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/story: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/art: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/assets: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/storyboard: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/slice: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/slice-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/production: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/qa: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/final-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "con-roadmap/delivery: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale.json: brief is valid"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale: a complete brief passes its own gate"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale: an empty project owes a concept model"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale: an empty project owes a storyboard"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/brief: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/research: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/references: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/knowledge: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/story: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/art: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/assets: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/storyboard: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/slice: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/slice-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/production: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/qa: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/final-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "fairy-tale/delivery: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report.json: brief is valid"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report: a complete brief passes its own gate"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report: an empty project owes a concept model"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report: an empty project owes a storyboard"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/brief: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/research: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/references: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/knowledge: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/story: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/art: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/assets: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/storyboard: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/slice: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/slice-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/production: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/qa: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/final-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "kpi-report/delivery: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention.json: brief is valid"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention: a complete brief passes its own gate"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention: an empty project owes a concept model"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention: an empty project owes a storyboard"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/brief: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/research: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/references: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/knowledge: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/story: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/art: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/assets: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/storyboard: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/slice: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/slice-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/production: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/qa: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/final-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "llm-attention/delivery: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent.json: brief is valid"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent: a complete brief passes its own gate"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent: an empty project owes a concept model"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent: an empty project owes a storyboard"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/brief: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/research: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/references: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/knowledge: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/story: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/art: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/assets: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/storyboard: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/slice: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/slice-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/production: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/qa: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/final-review: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "openclaw-agent/delivery: every problem is a readable sentence"
+    },
+    {
+      "ok": true,
+      "text": "narrative: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "lecture: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "lecture: cannot skip the concept model"
+    },
+    {
+      "ok": true,
+      "text": "pitch: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "postmortem: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "postmortem: cannot skip research"
+    },
+    {
+      "ok": true,
+      "text": "report: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "report: cannot skip research"
+    },
+    {
+      "ok": true,
+      "text": "roadmap: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "tutorial: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "comparison: the wrong ending type is refused"
+    },
+    {
+      "ok": true,
+      "text": "regression: knowledge blocks the incomplete deck"
+    },
+    {
+      "ok": true,
+      "text": "regression: story blocks the incomplete deck"
+    },
+    {
+      "ok": true,
+      "text": "regression: storyboard blocks the incomplete deck"
+    },
+    {
+      "ok": true,
+      "text": "regression: qa blocks the incomplete deck"
+    },
+    {
+      "ok": true,
+      "text": "regression: final-review blocks the incomplete deck"
+    },
+    {
+      "ok": true,
+      "text": "regression: all terms confined to notes are reported and the visible term counts"
+    }
+  ],
+  "failures": [],
+  "regression": {
+    "checked": true,
+    "blocked": [
+      "research",
+      "references",
+      "knowledge",
+      "story",
+      "art",
+      "assets",
+      "storyboard",
+      "slice",
+      "slice-review",
+      "qa",
+      "final-review",
+      "delivery"
+    ],
+    "terms_missing": 12
+  },
+  "summary": {
+    "cases": 6,
+    "checks": 125,
+    "failed": 0
+  }
+}

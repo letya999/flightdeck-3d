@@ -1,0 +1,23 @@
+{
+  "title": "knowledge.json — the semantic model before any picture",
+  "type": "object",
+  "required": ["concepts"],
+  "properties": {
+    "concepts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "says", "pattern"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "name": {"type": "string", "minLength": 2, "doc": "The term as it will appear on screen."},
+          "says": {"type": "string", "minLength": 12, "doc": "One sentence a viewer could repeat."},
+          "requires": {"type": "array", "items": {"type": "string"}, "doc": "Concept ids that must be explained first."},
+          "pattern": {"type": "string", "registry": "patterns"},
+          "evidence": {"type": "string", "doc": "What on screen proves it. Required at practitioner and expert depth."},
+          "simplification": {"type": "string", "doc": "What this deliberately leaves out, if anything."}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "case": "llm-attention",
+  "built_with": "flightdeck-3d before the harness (13 beats, WebGL only, 2026-12-14)",
+  "verdict": "This deck passed every gate of the old skill and must fail the new ones.",
+  "expected_failures": [
+    {
+      "stage": "brief",
+      "why": "No brief.json: genre, depth, goals and terms were never declared, so nothing could check what the deck owed the viewer."
+    },
+    {
+      "stage": "knowledge",
+      "why": "No concept model. The subject has at least five mechanisms; the old schema had one 'mechanism' slot."
+    },
+    {
+      "stage": "story",
+      "why": "A lecture was given a business 'decision' ending instead of a prediction the viewer can make."
+    },
+    {
+      "stage": "qa/coverage",
+      "why": "Of the declared terms only 'токен' reaches the screen. Q/K/V, softmax, positional encoding, logits, temperature never appear."
+    },
+    {
+      "stage": "qa/empty",
+      "why": "Ten of the quarter frames carry under half the content of the stops; 010-50 is blank."
+    },
+    {
+      "stage": "qa/focus",
+      "why": "beat.focus was prose, registered with nothing, verified by nothing. Labels on four tail tokens were invisible for three builds."
+    }
+  ],
+  "measured_before": {
+    "checks_passed": 195,
+    "errors": 0,
+    "frames": 49,
+    "hold_edge_density_median": 0.1075,
+    "thin_transitions": [
+      "001-50",
+      "002-25",
+      "002-50",
+      "005-50",
+      "006-50",
+      "007-50",
+      "008-25",
+      "009-50",
+      "010-25",
+      "010-50"
+    ]
+  },
+  "use": "Historical measurements. The self-contained synthetic regression in evals/run.py exercises the same missing-explanation case.",
+  "verified": {
+    "date": "2026-12-14",
+    "blocked": [
+      "research",
+      "references",
+      "knowledge",
+      "story",
+      "assets",
+      "storyboard",
+      "slice",
+      "slice-review",
+      "qa",
+      "final-review",
+      "delivery"
+    ],
+    "terms_missing": 12,
+    "of_declared": 13,
+    "checked_by": "The original harness evaluation against the original deck"
+  }
+}

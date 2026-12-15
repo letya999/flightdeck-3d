@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flightdeck · Storyboard</title>
+<style>
+*{box-sizing:border-box}body{background:#0e131c;color:#fbf2de;max-width:1460px;margin:auto;padding:4vw 5vw 12vh;font:17px/1.52 system-ui}h1,h2{font:normal clamp(35px,5vw,77px)/1.04 Georgia;letter-spacing:-.045em;margin:14px 0 20px}small,summary,a,button{color:#ffcc89}p{max-width:75ch;margin:.35em 0 .8em}aside{color:#b7c7d7}summary,button{cursor:pointer}small{font-size:13px;font-weight:650;letter-spacing:.08em}h2{font-size:clamp(28px,3.2vw,48px)}h3{font-size:clamp(21px,1.65vw,30px);letter-spacing:-.025em;line-height:1.15;margin:10px 0 14px}nav{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:#0e131cf7;padding:16px 0;border-bottom:1px solid #455260}button{background:transparent;border:1px solid #636569;padding:8px 14px;border-radius:30px;font:inherit;font-size:15px}button[aria-pressed=true]{background:#ffce88;color:#0d151d}section{padding-top:3.2em}article{padding:1.2em 0;border-top:1px solid #364551;scroll-margin-top:120px}details{max-width:78ch}details p{font-size:15px;margin:.6em 0}img{width:100%;display:block}figure{margin:0}figcaption{margin:.5em 0 1em;color:#c4cfda;font-size:14px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4px}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 2.3em}.join{color:#90dcd9;font-weight:600;font-size:15px;margin:6px 0}.small{font-size:15px;color:#c6ccd6}
+body[data-mode="cut"] :is(figure,.direction,.spoken,.response,.join),body[data-mode="voice"] :is(figure,.direction,.public,.join,.response),body[data-mode="light"] :is(.public,.spoken,.direction,.response,.join),body[data-mode="frames"] .spoken,body[data-mode="plan"] figure{display:none}body[data-mode="light"] .flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:5px}body[data-mode="light"] article{padding:.24em 0}body[data-mode="light"] .strip,body[data-mode="light"] figcaption{display:none}body[data-mode="frames"] .flow{grid-template-columns:1fr}body[data-mode="frames"] article{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:2em}body[data-mode="voice"] .flow{display:block}body[data-mode="voice"] article{padding:.55em 0}@media(max-width:760px){body[data-mode="frames"] article{display:block}button{font-size:13px;padding:7px 10px}nav{gap:5px}}
+</style><body data-mode="@MODE@"><small>FLIGHTDECK 3D　 /　 DIRECTOR</small>@CONTENT@
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function mode(id){document.body.dataset.mode=id;for(const b of tabs)b.setAttribute('aria-pressed',b.dataset.id===id)}
+for(const b of tabs)b.onclick=()=>{
+  const top=document.querySelector('nav').getBoundingClientRect().bottom;
+  const anchor=[...document.querySelectorAll('article')].find(a=>a.getBoundingClientRect().bottom>top);
+  const keep=anchor && scrollY>innerHeight*.4 && anchor.getBoundingClientRect().top<innerHeight;
+  mode(b.dataset.id);
+  if(keep)anchor.scrollIntoView();
+};
+for(const el of document.querySelectorAll('figure>img')){
+  el.style.cursor='zoom-in';
+  el.onclick=()=>{mode('frames');el.closest('article').scrollIntoView()};
+}
+mode(document.body.dataset.mode)
+</script></body>

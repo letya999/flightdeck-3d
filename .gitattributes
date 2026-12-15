@@ -1,0 +1,6 @@
+* text=auto eol=lf whitespace=-blank-at-eof
+
+# Keep bundled player and third-party files byte-for-byte.
+assets/** -text whitespace=cr-at-eol,-blank-at-eof
+assets/vendor/** -whitespace
+*.woff2 binary

@@ -1,0 +1,25 @@
+{
+  "audience": "",
+  "question": "",
+  "takeaway": "",
+  "reference": "",
+  "pivot": "",
+  "palette": "",
+  "continuity": "",
+  "choice": "",
+  "prototype": "",
+  "directions": [
+    {
+      "frame": "looks/A.jpg",
+      "observation": ""
+    },
+    {
+      "frame": "looks/B.jpg",
+      "observation": ""
+    },
+    {
+      "frame": "looks/C.jpg",
+      "observation": ""
+    }
+  ]
+}

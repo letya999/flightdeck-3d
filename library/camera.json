@@ -1,0 +1,40 @@
+{
+  "_rule": "A moving camera needs a reason for where it starts, clearance on the way and a reason to stop. A still camera lets an actor carry the beat; prefer it when two numbers are being compared.",
+  "reads": {
+    "_what": "Which surfaces stay legible from each library view. Text baked on a horizontal surface dies below about 15 degrees of elevation, whatever its size.",
+    "top": ["plan", "diagram", "overhead", "table", "isometric", "oblique", "establish", "overview"],
+    "front": ["front", "head-on", "elevation", "corridor", "port", "hero", "catalog", "low", "shoulder", "reverse", "bridge", "tracking", "macro", "detail", "orbit"],
+    "silhouette": ["silhouette", "low", "port"],
+    "low_elevation_warning": ["detail", "low", "front", "head-on", "port", "elevation", "corridor", "silhouette"]
+  },
+  "shot_size": {
+    "establishing": "Where are we and what is here. Once per location, not per beat",
+    "wide": "Relationships between several things",
+    "medium": "One subject and its immediate context. The workhorse",
+    "close": "A change that is small in the world and large in the argument",
+    "macro": "Contact, texture, the moment of transfer"
+  },
+  "movement": {
+    "rail": "Straight travel. Neutral, reliable, the default",
+    "orbit": "A short arc around a moving target. Reveals a second side without losing the first",
+    "crane": "Lift. Scope widening, a population appearing under one unit",
+    "truck": "Lateral slide. Comparison along a row",
+    "bow": "Pull out. A conclusion, a callback, a whole after its parts",
+    "rush": "Exponential change of radius. Use once; it is loud",
+    "dolly": "Push or pull compensated by lens. Space distorts while the subject stays the same size. Use when the point is the space"
+  },
+  "framing": {
+    "copy_block_px": [650, 900],
+    "copy_share_of_width": 0.41,
+    "rule": "The copy block is occupied space. Plan the shot around it or change the layout. Never push the subject behind a scrim to win a contrast number.",
+    "fit": "shot.fit takes the subject's radius and computes the distance. Use it instead of guessing and re-rendering.",
+    "clearance": "A sphere of radius R fits vertically at R divided by sin of half the field of view, plus breathing room."
+  },
+  "errors": [
+    "Crossing the line so the subject swaps sides for no reason",
+    "A pole move that passes straight overhead and rolls",
+    "Arriving before the subject is ready, so the hold shows content still fading in",
+    "A flight whose middle shows neither the place it left nor the place it goes",
+    "Changing both the camera and the set at once with nothing carried across"
+  ]
+}

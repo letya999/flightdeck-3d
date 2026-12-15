@@ -1,0 +1,26 @@
+{
+  "title": "storyboard.json — the plan every beat in deck.json must implement",
+  "type": "object",
+  "required": ["beats"],
+  "properties": {
+    "beats": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "act", "pattern", "layout", "renderer", "enter", "exit", "focus", "transition"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "doc": "Must match a beat id in deck.json."},
+          "act": {"type": "string"},
+          "concepts": {"type": "array", "items": {"type": "string"}},
+          "pattern": {"type": "string", "registry": "patterns"},
+          "layout": {"type": "string", "enum": ["left", "right", "bottom", "top", "corner", "callouts", "diagram", "none"]},
+          "renderer": {"type": "string", "enum": ["dom", "svg", "canvas", "webgl", "mixed"]},
+          "enter": {"type": "string", "minLength": 6, "doc": "State of the world when this beat begins."},
+          "exit": {"type": "string", "minLength": 6, "doc": "State of the world when it ends. Must differ from enter."},
+          "focus": {"type": "string", "minLength": 2, "doc": "Id registered with kit.focus. Checked for visibility."},
+          "transition": {"type": "string", "doc": "How we arrive from the previous beat, and what stays legible across it."}
+        }
+      }
+    }
+  }
+}
