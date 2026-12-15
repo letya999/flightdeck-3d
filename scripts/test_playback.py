@@ -67,6 +67,38 @@ class Playback(unittest.TestCase):
             with Image.open(project / 'qa' / 'shots' / name) as image:
                 self.assertEqual((image.format, image.size), ('JPEG', (640, 360)))
 
+    def test_hold_time_is_local_and_seekable(self):
+        root = A / 'starter'
+        case = load(root / 'deck.json')
+        case['production'] = {'ambient': True, 'quality': 'draft'}
+        page, errors = self.open(root, 'hold-clock', case)
+        page.evaluate('Flight.seek(1,1.25)')
+        self.assertEqual(page.evaluate('Flight.state().holdSeconds'), 1.25)
+        page.keyboard.press('ArrowRight')
+        departure = page.evaluate("""()=>new Promise(resolve=>{
+          function frame(){
+            const s=Flight.state();
+            if(s.x>1&&s.index===1)resolve(s.holdSeconds);
+            else if(s.index===2)resolve(null);
+            else requestAnimationFrame(frame);
+          }
+          frame();
+        })""")
+        self.assertEqual(departure, 1.25)
+        page.evaluate("""()=>new Promise(resolve=>{
+          function frame(){if(Flight.state().x===2)resolve();else requestAnimationFrame(frame)}
+          frame();
+        })""")
+        self.assertEqual(page.evaluate('Flight.state().holdSeconds'), 0)
+        before = page.evaluate('Flight.state().ambient')
+        page.evaluate('Flight.resume()')
+        wait_frame(page, before)
+        self.assertGreater(page.evaluate('Flight.state().holdSeconds'), 0)
+        page.evaluate('Flight.seek(1.5,2)')
+        self.assertEqual(page.evaluate('Flight.state().holdSeconds'), 0)
+        self.assertEqual(page.evaluate('Flight.state().ambient'), 2)
+        self.assertFalse(errors)
+
     def test_examples(self):
         for name in ['starter','agent','attention','incident','post','search','harbor','atlas']:
             with self.subTest(example=name):

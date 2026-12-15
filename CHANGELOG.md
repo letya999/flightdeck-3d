@@ -4,6 +4,8 @@
 
 ### Added
 
+- A repeatable clock for actions while a cue is held, available to ambient-enabled scenes as `frame.holdSeconds`.
+
 - A GitHub Pages gallery served from `demo/` in this repository. The gallery contains the Almaty terrain tour, the 30-scene sound presentation, and an original illustrated lighthouse story.
 
 - English and Russian quick starts with rendered frames from all three bundled demos.

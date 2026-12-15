@@ -12,6 +12,7 @@
   let request=0,stamp=0,hold=0,ac,clip,kit,chart;
   const prod=deck.production;
   let ambient=0, frozen=false, lastPaint=0;
+  let holdIndex=x, holdSeconds=0;
   const living=()=>!!prod?.ambient&&!motion.matches&&!frozen&&!failed;
   let primed=0;
   const prep=$('#prep');
@@ -56,6 +57,15 @@
     }
   }
   let plate=null;
+  function timedSample(sample){
+    sample.ambient=ambient;
+    sample.holdSeconds=sample.index===holdIndex?holdSeconds:0;
+    return sample;
+  }
+  function resetHold(index,seconds=0){
+    holdIndex=Number.isInteger(index)?index:-1;
+    holdSeconds=seconds;
+  }
   function renderAt(frame){
     const c=frame.camera;
     camera.position.fromArray(c);
@@ -71,8 +81,7 @@
     else renderer.render(scene,camera);
   }
   function paint(){
-    frame=Score.sample(beats,x);
-    frame.ambient=ambient;
+    frame=timedSample(Score.sample(beats,x));
     const {index,alpha,fade}=frame;
     setText(index);
     copy.style.opacity=alpha; copy.style.marginTop=(1-alpha)*18+'px';
@@ -91,7 +100,7 @@
         // Keep one clean exposure of the outgoing location. Only the incoming world runs live.
         const key=frame.start+'-'+canvas.width+'-'+canvas.height;
         if(plate!==key){
-          renderAt({...Score.sample(beats,frame.start),ambient});
+          renderAt(timedSample(Score.sample(beats,frame.start)));
           if(layer.width!==canvas.width)layer.width=canvas.width;
           if(layer.height!==canvas.height)layer.height=canvas.height;
           layer.getContext('2d',{alpha:false}).drawImage(canvas,0,0);
@@ -101,7 +110,7 @@
         const edge=140*frame.blend-40;
         layer.style.opacity=sweep?1:1-frame.blend;
         layer.style.maskImage=sweep?'linear-gradient(100deg, transparent '+edge+'%, black '+(edge+40)+'%)':'none';
-        renderAt({...Score.sample(beats,frame.end),ambient});
+        renderAt(timedSample(Score.sample(beats,frame.end)));
       }else{
         plate=null;renderAt(frame);
       }
@@ -155,10 +164,14 @@
     const elapsed=stamp?Math.max(0,now-stamp):0;stamp=now;
     // A stalled browser must not skip the explanation. Keep unfiltered timings for QA.
     const dt=Math.min(elapsed,50);
-    if(living())ambient+=dt/1000;
     const travelling=x!==goal;
+    if(living()){
+      ambient+=dt/1000;
+      if(!travelling&&holdIndex===x)holdSeconds+=dt/1000;
+    }
     if(travelling){
       x=motion.matches?goal:Score.advance(beats,x,goal,dt);
+      if(x===goal)resetHold(x);
       paint();hold=0;
       if(timing&&elapsed>0)timing.push([elapsed,renderer?.info.render.calls,renderer?.info.render.triangles]);
     }else if(living()&&now-lastPaint>=32){lastPaint=now;paint()}
@@ -172,7 +185,7 @@
   }
   function move(i,jump=false){
     goal=clampIndex(i);hold=0;stamp=performance.now();
-    if(jump||motion.matches||failed)x=goal;
+    if(jump||motion.matches||failed){x=goal;resetHold(x)}
     playSound(goal);commit();
   }
   function openPanel(k){
@@ -204,7 +217,7 @@
     }else if(k==='f'){
       if(document.fullscreenElement)document.exitFullscreen();else stage.parentNode.requestFullscreen?.().catch(()=>{});
     }else if(k==='Home'||k==='End')move(k==='Home'?0:last,true);
-    else if(k==='r'){x=Math.max(0,goal-1);move(goal)}
+    else if(k==='r'){x=Math.max(0,goal-1);resetHold(x);move(goal)}
     else move(goal+(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)?-1:1));
   }
   const keys=[...Object.keys(buttons),'Home','End','PageUp','PageDown','ArrowUp','ArrowDown','Backspace',' '];
@@ -278,7 +291,7 @@
         prep.querySelector('span').textContent=tr('Подготовка сцен','Preparing scenes')+'   '+(primed+1)+' / '+starts.length;
         await new Promise(requestAnimationFrame);
         if(failed)break;
-        renderAt({...Score.sample(beats,start),ambient:0});
+        renderAt({...Score.sample(beats,start),ambient:0,holdSeconds:0});
         meter.value=++primed;
       }
       // The first sweep also initializes a masked canvas in the browser compositor.
@@ -301,10 +314,11 @@
     beats, seek(v,seconds=0){
       if(!Number.isFinite(v)||!Number.isFinite(seconds)||seconds<0)throw Error('Invalid cue or time');
       if(prod?.ambient){ambient=seconds;pauseWorld(true)}
-      plate=null;stopAuto();if(clip)clip.pause();x=Math.max(0,Math.min(v,last));goal=x;paint()},
+      plate=null;stopAuto();if(clip)clip.pause();x=Math.max(0,Math.min(v,last));goal=x;
+      resetHold(x,prod?.ambient?seconds:0);paint()},
     resume(){pauseWorld(false)},
     go(i){stopAuto();move(i,true)},
-    state(){return {x,goal,auto,sound,failed,ambient,primed,living:living(),index:frame.index,camera:frame.camera,
+    state(){return {x,goal,auto,sound,failed,ambient,holdSeconds:frame.index===holdIndex?holdSeconds:0,primed,living:living(),index:frame.index,camera:frame.camera,
       calls:renderer?.info.render.calls, triangles:renderer?.info.render.triangles, version:T.REVISION,
       textures:renderer?.info.memory.textures,geometries:renderer?.info.memory.geometries,
       width:canvas.width,height:canvas.height,quality:prod?.quality,film:!!(kit?.shot && kit.film),models:kit?.names}}
