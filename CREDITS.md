@@ -8,9 +8,13 @@
 | Manrope | [Manrope](https://github.com/googlefonts/manrope) | [SIL OFL 1.1](assets/vendor/Manrope-OFL.txt) | `assets/vendor/Manrope600.woff2`, `assets/vendor/Manrope800.woff2` |
 | Literata | [Literata](https://github.com/googlefonts/literata) | [SIL OFL 1.1](assets/vendor/Literata-OFL.txt) | `assets/vendor/Literata600i.woff2` |
 
-The HTML builder includes the Flightdeck MIT notice, the bundled notices, and each project's declared asset rights. The demo screenshots in the README come from the included examples and frame gallery.
+The HTML builder includes the Flightdeck MIT notice, the bundled notices, and each project's declared asset rights. The README captures were rendered from the public Flightdeck demos. The method for reproducing the GIF, video and stills is in [Contributing](CONTRIBUTING.md#record-the-showcase).
 
 The components above retain their own licences. For documentary photographs and map data, see the [Almaty demo credits](demo/almaty/credits.html). The lighthouse bundles include notices for their original illustrations.
+
+## Inspiration
+
+[*The Last Boring Slide* by @fluxxrider](https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah) was an early reference for camera choreography and presenter-controlled 3D transitions. [Satyajit Ghana's technical write-up](https://ai.satyajit.si/articles/the-last-boring-slide) documents the original deck.
 
 ## Design references
 

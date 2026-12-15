@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 · 2026-12-15
+
+- Show the actual WebGL demos in both READMEs, with a recorded camera move, a moving boat and new 3D stills.
+- Put the interactive story and its video preview on the bilingual GitHub Pages landing page.
+- Document installation across Agent Skills hosts and credit *The Last Boring Slide* as an early design reference.
+- Add a command for reproducing the GIF, video and preview images from the offline player.
+
 ## 1.0.0 · 2026-12-15
 
 ### Added

@@ -3,12 +3,12 @@ name: flightdeck-3d
 description: "Produce an illustrated, animated, presenter-driven HTML presentation on any subject, in any genre, at any depth: a children's story, a mathematical lecture, a product or agent launch, an incident postmortem, a KPI report, a roadmap, a tutorial, an architecture or technical explainer, a data story. Runs a staged production: brief, research, references, concept model, narrative, art direction, assets, storyboard, a reviewed vertical slice, scene production, independent art and subject review, technical QA and an offline single-file bundle. Scenes may use DOM, SVG, Canvas or WebGL under one clock, with cameras, beats, transitions, charts, physical models and programmable explanatory animation. Также для русских запросов: презентация, доклад, объяснение, разбор, постмортем, дорожная карта, отчёт, сказка, лекция, демонстрация интерфейса. Produces a local single-file presentation and an editable project. Avoid for plain documents and editable PowerPoint requests."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Flightdeck 3D
 
-Use Python 3.10+ for offline builds and a modern browser for playback. Browser QA needs Python 3.11+, Playwright, Pillow and Chrome or Chromium. `S` is this skill's directory, and `P` is a new presentation directory outside it. Quote paths.
+This skill follows the Agent Skills format. It needs access to the skill folder and a shell. Use Python 3.10+ for offline builds and a modern browser for playback. Browser QA needs Python 3.11+, Playwright, Pillow and Chrome or Chromium. `S` is this skill's directory, and `P` is a new presentation directory outside it. Quote paths.
 
 You are the orchestrator. The work is staged, each stage leaves an artifact on disk, and a gate checks that artifact before the next stage opens. This exists because the expensive failure in this medium is scaling a mediocre decision across ten scenes before anyone looks at it.
 

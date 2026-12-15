@@ -1,14 +1,37 @@
 # Flightdeck 3D
 
-[English](README.md) · [Витрина](https://letya999.github.io/flightdeck-3d/) · [Скачать скилл](https://github.com/letya999/flightdeck-3d/releases/latest/download/flightdeck-3d.zip) · [Быстрый старт](#быстрый-старт) · [Как внести вклад](CONTRIBUTING.md)
+**[Открыть живые демо на GitHub Pages](https://letya999.github.io/flightdeck-3d/)** · [Установка скилла](#установка-скилла) · [Скачать ZIP](https://github.com/letya999/flightdeck-3d/releases/latest/download/flightdeck-3d.zip) · [English](README.md)
 
-Скилл для агентов, который помогает делать иллюстрированные презентации с анимацией. На выходе остаются редактируемый проект и один HTML-файл, который открывается в браузере без интернета. Можно провести зрителя через 3D-сцену, объяснить формулу на анимированной схеме или показать, как меняется интерфейс во время работы.
+Flightdeck 3D — опенсорсный скилл для интерактивных презентаций. Соберите WebGL-сцены с полётами камеры и анимацией, которая продолжается, пока вы рассказываете. Готовая презентация открывается в браузере без интернета одним HTML-файлом, а исходный проект можно редактировать.
 
-![Токены проходят через полупрозрачные слои модели в кадре Flightdeck](gallery/golden/layer-stack/frame.jpg)
+[![Фрагмент живого демо Flightdeck. Камера приближается к мосту, Варя идёт за мотыльком, лодка пересекает бухту.](docs/demo/lighthouse-preview.gif)](https://letya999.github.io/flightdeck-3d/lighthouse/#bridge)
 
-*Кадр WebGL из [галереи](gallery/golden/layer-stack/analysis.md). Плеер также поддерживает сцены на DOM, SVG и Canvas.*
+*Запись из WebGL-плеера [английской версии сказки](https://letya999.github.io/flightdeck-3d/en/lighthouse/#bridge). Камера спускается к мосту, а лодка оставляет след на воде, пока подходит к причалу.*
 
-На витрине три интерактивных демо и переключатель **RU / EN**. [«Алматы и его горы»](https://letya999.github.io/flightdeck-3d/almaty/) и [«Цена паузы»](https://letya999.github.io/flightdeck-3d/sound/) доступны на русском. «Маяк для звёзд» можно посмотреть на [русском](https://letya999.github.io/flightdeck-3d/lighthouse/) и [английском](https://letya999.github.io/flightdeck-3d/en/lighthouse/). В релиз входят [готовые HTML-презентации](demo/) и [редактируемые учебные проекты](assets/examples/).
+## Что можно посмотреть
+
+| Алматы и его горы | Цена паузы | Маяк для звёзд |
+| --- | --- | --- |
+| [![Трёхмерный рельеф гор над Алматы](demo/media/almaty.webp)](https://letya999.github.io/flightdeck-3d/almaty/#ridge) | [![Мембрана микрофона и звуковые волны в трёхмерной студии](demo/media/sound.webp)](https://letya999.github.io/flightdeck-3d/sound/#membrane) | [![Варя встречает соседей с фонарём на каменном мосту](demo/media/lighthouse.webp)](https://letya999.github.io/flightdeck-3d/lighthouse/#return) |
+| Пролетите из города к горным маршрутам. [Открыть демо](https://letya999.github.io/flightdeck-3d/almaty/) | Проследите путь ноты от молоточка рояля через микрофон и цифровой тракт. [Открыть демо](https://letya999.github.io/flightdeck-3d/sound/) | Помогите Варе вернуть свет маяка. [Русская версия](https://letya999.github.io/flightdeck-3d/lighthouse/) · [Английская версия](https://letya999.github.io/flightdeck-3d/en/lighthouse/) |
+
+Все кадры сняты из этих демо. [Готовые HTML-файлы](demo/) входят в релиз. Плеер также поддерживает DOM, SVG и Canvas для схем и пояснений.
+
+## Установка скилла
+
+Flightdeck использует открытый формат [Agent Skills](https://agentskills.io/specification). Ему нужны доступ к файлам, терминал и Python. Установщик поддерживает Hermes Agent, OpenCode, Cursor, GitHub Copilot, Codex, Claude Code и другие среды. [Поддерживаемые среды и каталоги скиллов](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+
+Запустите команду из своего проекта и выберите агента. Для установщика нужен Node.js 22.20 или новее. [Документация установщика](https://github.com/vercel-labs/skills)
+
+```sh
+npx skills add letya999/flightdeck-3d --skill flightdeck-3d
+```
+
+Укажите `--agent hermes-agent`, чтобы сразу выбрать Hermes, или подставьте имя другого агента. Флаг `--global` установит скилл для всех ваших проектов.
+
+Для ручной установки распакуйте [flightdeck-3d.zip](https://github.com/letya999/flightdeck-3d/releases/latest/download/flightdeck-3d.zip) и скопируйте всю папку `flightdeck-3d` в каталог скиллов вашего агента. Держите рядом `SKILL.md`, `scripts/` и `assets/`. Агенту без встроенного загрузчика можно дать путь к `flightdeck-3d/SKILL.md`, доступ к этой папке и терминалу. [Релизы и SHA-256](https://github.com/letya999/flightdeck-3d/releases/latest)
+
+Попросите агента использовать Flightdeck 3D. Укажите тему, аудиторию и что зритель должен уметь объяснить или сделать после показа.
 
 ## Быстрый старт
 
@@ -21,23 +44,7 @@ python scripts/deck.py build presentations/demo
 
 Откройте `presentations/demo/dist/index.html` в современном браузере. **← / →** переключают сцены, **R** повторяет переход, **A** запускает автопоказ, **N** открывает заметки, **S** показывает источники, **F** включает полный экран. Нажмите **?**, чтобы увидеть все команды. Сборка и показ работают офлайн.
 
-| [Механизм внимания](assets/examples/attention) | [Проактивный агент](assets/examples/agent) | [Разбор инцидента](assets/examples/incident) |
-| --- | --- | --- |
-| ![Веса внимания на тепловой карте](docs/demo/attention.jpg) | ![Учебный интерфейс очереди обращений с уведомлением агента](docs/demo/agent.jpg) | ![Схема трёх условий, которые привели к сбою](docs/demo/incident.jpg) |
-| `--example attention` | `--example agent` | `--example incident` |
-
-Команда `deck.py new` без `--example` создаёт учебный проект с трёхмерной моделью сборки. Интерфейс плеера доступен на русском и английском.
-
-## Установка скилла
-
-Скачайте и распакуйте `flightdeck-3d.zip`. Перенесите вложенную папку `flightdeck-3d` в каталог скиллов. Файл `SKILL.md` лежит прямо внутри неё. Вместо архива можно клонировать репозиторий в папку с таким же именем. [Архив и контрольная сумма SHA-256](https://github.com/letya999/flightdeck-3d/releases/latest)
-
-| Агент | Каталог скиллов |
-| --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` или `.agents/skills/` в проекте |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` или `.claude/skills/` в проекте |
-
-В Codex укажите в запросе `$flightdeck-3d`, в Claude Code вызовите `/flightdeck-3d`. Другому агенту с доступом к файлам и командной строке можно дать путь к [SKILL.md](SKILL.md). Укажите тему, аудиторию и что именно зритель должен уметь объяснить или сделать после показа.
+В архиве есть [редактируемые технические примеры](assets/examples/) про механизм внимания, проактивного агента и разбор инцидента. Команда `deck.py new` без `--example` создаёт англоязычный учебный проект с трёхмерной моделью сборки.
 
 ## Своя презентация
 
@@ -68,3 +75,7 @@ python scripts/studio.py rehearse presentations/demo
 - [Как внести вклад](CONTRIBUTING.md), [история изменений](CHANGELOG.md) и [безопасность](SECURITY.md).
 
 Flightdeck распространяется по лицензии [MIT](LICENSE). Сторонние библиотеки, шрифты и материалы перечислены в [Credits](CREDITS.md). Лицензии документальных фотографий и картографических данных приведены в [атрибуции демонстрации Алматы](demo/almaty/credits.html).
+
+### Что вдохновило проект
+
+*The Last Boring Slide* от **@fluxxrider** вдохновил Flightdeck движением камеры, управлением моментом перехода и 3D-сценами. [Оригинальная презентация](https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah) · [Технический разбор Сатьяджита Ганы](https://ai.satyajit.si/articles/the-last-boring-slide)

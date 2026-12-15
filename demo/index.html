@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Три интерактивные презентации Flightdeck 3D: Алматы и его горы, путешествие звука и иллюстрированная сказка.">
-  <meta name="theme-color" content="#101518">
+  <meta name="description" content="Интерактивные 3D-презентации Flightdeck. Посмотрите полёт камеры, движение в сценах и три готовых демо.">
+  <meta name="theme-color" content="#101820">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Flightdeck 3D — интерактивные презентации">
   <meta property="og:description" content="Алматы и его горы, Цена паузы и Маяк для звёзд.">
-  <meta property="og:image" content="https://letya999.github.io/flightdeck-3d/media/almaty.webp">
+  <meta property="og:image" content="https://letya999.github.io/flightdeck-3d/media/lighthouse-preview.webp">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <link rel="alternate" hreflang="en" href="en/">
@@ -18,7 +18,10 @@
   <header class="masthead shell">
     <a class="brand" href="./" aria-current="page"><span aria-hidden="true"></span>Flightdeck 3D</a>
     <div class="header-actions">
-      <a class="header-link" href="https://github.com/letya999/flightdeck-3d">Скилл на GitHub <span aria-hidden="true">↗</span></a>
+      <div class="project-links">
+        <a class="header-link" href="https://github.com/letya999/flightdeck-3d/blob/main/README.ru.md#установка-скилла">Установка</a>
+        <a class="header-link" href="https://github.com/letya999/flightdeck-3d">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
       <nav class="language-switch" aria-label="Язык витрины">
         <a href="./" lang="ru" hreflang="ru" aria-label="Русский" aria-current="page">RU</a>
         <a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -26,48 +29,64 @@
     </div>
   </header>
   <main class="shell">
-    <div class="intro">
-      <h1>Три презентации <em>в 3D</em></h1>
-      <p>Пролетите от улиц Алматы к горным тропам, проследите путь звука и пройдите с Варей к погасшему маяку.</p>
-    </div>
-    <section class="grid" id="demos" aria-label="Галерея презентаций">
-      <article class="card featured">
-        <a class="cover" href="almaty/" tabindex="-1" aria-hidden="true">
-          <img src="media/almaty.webp" alt="" width="1440" height="810" fetchpriority="high">
-        </a>
-        <div class="card-body">
-          <div class="card-title">
-            <p class="details">21 сцена · 3D-карты и фотографии</p>
-            <h2><a href="almaty/">Алматы и его горы <span aria-hidden="true">↗</span></a></h2>
-          </div>
-          <p class="description">От парка 28 панфиловцев и Медеу до троп, ледников и вершин. Фотографии открываются прямо в сценах.</p>
-          <a class="credits-link" href="almaty/credits.html">Источники и лицензии</a>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Живые <em>3D-презентации</em></h1>
+        <p>Камера летит между сценами, а действие продолжается внутри кадра. Готовая презентация открывается без интернета в одном HTML-файле.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="lighthouse/#bridge">Открыть 3D-сцену <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#demos">Все демо <span aria-hidden="true">↓</span></a>
         </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="sound/" tabindex="-1" aria-hidden="true">
-          <img src="media/sound.webp" alt="" width="1440" height="810">
-        </a>
-        <div class="card-body">
-          <div class="card-title">
-            <p class="details">30 сцен · звук и анимация</p>
-            <h2><a href="sound/">Цена паузы <span aria-hidden="true">↗</span></a></h2>
+      </div>
+      <figure class="preview">
+        <video controls playsinline preload="none" width="960" height="540" poster="media/lighthouse-preview.webp" aria-label="Запись работы плеера в сценах моста и бухты">
+          <source src="media/lighthouse-preview.mp4" type="video/mp4">
+          <a href="lighthouse/#bridge">Открыть сцену моста</a>
+        </video>
+        <figcaption>«Маяк для звёзд» · Запись из плеера, английская версия</figcaption>
+      </figure>
+    </section>
+    <section class="demos" id="demos" aria-labelledby="demos-title">
+      <h2 id="demos-title">Интерактивные демо</h2>
+      <div class="grid">
+        <article class="card featured">
+          <a class="cover" href="almaty/" tabindex="-1" aria-hidden="true">
+            <img src="media/almaty.webp" alt="" width="1440" height="810" fetchpriority="high">
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <p class="details">21 сцена · 3D-карты и фотографии</p>
+              <h3><a href="almaty/">Алматы и его горы <span aria-hidden="true">↗</span></a></h3>
+            </div>
+            <p class="description">От парка 28 панфиловцев и Медеу до троп, ледников и вершин. Фотографии открываются прямо в сценах.</p>
+            <a class="credits-link" href="almaty/credits.html">Источники и лицензии</a>
           </div>
-          <p class="description">Как нота проходит от рояля к микрофону и почему цифровой тракт добавляет задержку.</p>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="lighthouse/" tabindex="-1" aria-hidden="true">
-          <img src="media/lighthouse.webp" alt="" width="1440" height="810">
-        </a>
-        <div class="card-body">
-          <div class="card-title">
-            <p class="details">20 сцен · оригинальная сказка</p>
-            <h2><a href="lighthouse/">Маяк для звёзд <span aria-hidden="true">↗</span></a></h2>
+        </article>
+        <article class="card">
+          <a class="cover" href="sound/" tabindex="-1" aria-hidden="true">
+            <img src="media/sound.webp" alt="" width="1440" height="810">
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <p class="details">30 сцен · звук и анимация</p>
+              <h3><a href="sound/">Цена паузы <span aria-hidden="true">↗</span></a></h3>
+            </div>
+            <p class="description">Как нота проходит от рояля к микрофону и почему цифровой тракт добавляет задержку.</p>
           </div>
-          <p class="description">Варя и медный мотылёк ищут дорогу сквозь туман, пока в бухте ждёт лодка.</p>
-        </div>
-      </article>
+        </article>
+        <article class="card">
+          <a class="cover" href="lighthouse/" tabindex="-1" aria-hidden="true">
+            <img src="media/lighthouse.webp" alt="" width="1440" height="810">
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <p class="details">20 сцен · оригинальная сказка</p>
+              <h3><a href="lighthouse/">Маяк для звёзд <span aria-hidden="true">↗</span></a></h3>
+            </div>
+            <p class="description">Варя и медный мотылёк ищут дорогу сквозь туман, пока в бухте ждёт лодка.</p>
+          </div>
+        </article>
+      </div>
     </section>
     <footer class="footer">
       <p><kbd>←</kbd> <kbd>→</kbd> Сцены <span aria-hidden="true">·</span> <kbd>F</kbd> Полный экран <span aria-hidden="true">·</span> <kbd>A</kbd> Автопоказ</p>

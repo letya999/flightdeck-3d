@@ -26,12 +26,22 @@ Use `python -m playwright install --with-deps chromium` on Linux to install brow
 
 Keep the [English](README.md) and [Russian](README.ru.md) quick starts aligned when changing commands. For sensitive reports, follow [the security policy](SECURITY.md).
 
+## Record the showcase
+
+Install the browser tools above and make `ffmpeg` available on your path. From the repository root, run the showcase script after updating the demos.
+
+```sh
+python scripts/capture_showcase.py
+```
+
+The script opens the shipped HTML offline, samples camera and hold time in the WebGL player, and publishes the resulting GIF, MP4 and stills to `docs/demo/` and `demo/media/`. Add `--software` when capturing without a GPU.
+
 ## Package a release
 
 Keep the version in `SKILL.md` and the changelog aligned with the release tag. Create the installable archive from that tag, with the skill directory at the top of the archive.
 
 ```sh
-git archive --format=zip --prefix=flightdeck-3d/ --output=flightdeck-3d.zip v1.0.0
+git archive --format=zip --prefix=flightdeck-3d/ --output=flightdeck-3d.zip v1.0.1
 ```
 
 Extract the archive into a clean directory and follow the quick start before uploading the ZIP and its SHA-256 checksum to the GitHub release.
