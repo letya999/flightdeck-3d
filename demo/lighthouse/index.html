@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head>
+<html lang="ru"><head><link rel="alternate" hreflang="en" href="../en/lighthouse/">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -67,11 +67,14 @@ dialog::backdrop{background:#0009}dialog button{margin:4px}#close{float:right}
 #copy #tag{font-size:16px;letter-spacing:.19em;color:#e9c695;margin-bottom:23px}
 #stage[data-beat=harbor] #copy{top:28%;width:570px}
 #stage[data-beat=harbor] #copy h1{font-size:110px}
+html[lang=en] #stage[data-beat=harbor] #copy h1{font-size:89px}
 #stage[data-beat=steps] #copy h1,#stage[data-beat=repair] #copy h1{font-size:73px}
 #copy[data-anchor=top]{top:12%;width:490px}
 #copy[data-anchor=corner]{top:auto;bottom:15%;width:470px}
 #copy[data-anchor=corner] h1,#copy[data-anchor=top] h1{font-size:77px;letter-spacing:-.047em}
 #copy[data-anchor=corner] #sub{font-size:26px;margin-top:22px;max-width:27ch}
+html[lang=en] #stage[data-beat=window] #copy{width:350px;bottom:12%}
+html[lang=en] #stage[data-beat=window] #copy h1{font-size:57px}
 #stage[data-beat=return] #dim,#stage[data-beat=home] #dim{
   background:linear-gradient(38deg,#111923ef 1%,#12202ccb 18%,#13202a71 34%,transparent 58%);
 }
@@ -86,7 +89,7 @@ dialog::backdrop{background:#0009}dialog button{margin:4px}#close{float:right}
 .demo-nav a:hover,.demo-nav a:focus-visible,.demo-nav button:hover,.demo-nav button[aria-pressed=true]{background:#eff4ff;color:#121a27}
 @media(max-width:500px){.demo-nav a,.demo-nav button{font-size:11px;padding:6px 7px}}
 </style></head>
-<body><nav class="demo-nav" aria-label="Витрина Flightdeck"><a href="../">← Все демо</a></nav>
+<body><nav class="demo-nav" aria-label="Витрина Flightdeck"><a href="../">← Все демо</a><a id="story-language" href="../en/lighthouse/" lang="en" hreflang="en">English</a></nav>
 <div id="prep" role="status" hidden><strong></strong><span></span><progress value="0" max="1" aria-hidden="true"></progress></div>
 <main id="stage">
 <canvas id="view" aria-hidden="true"></canvas><canvas id="mix" hidden aria-hidden="true"></canvas><div id="dim"></div>
@@ -6700,5 +6703,12 @@ async function createShow({T,scene,camera,assets,random,smooth,gate}) {
   if(new URLSearchParams(location.search).has('auto'))action('a');
 })();
 
+</script>
+
+<script>
+const storyLanguageLink = document.querySelector('#story-language');
+storyLanguageLink.addEventListener('click', () => {
+  storyLanguageLink.hash = window.location.hash;
+});
 </script>
 </body></html>
